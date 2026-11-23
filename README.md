@@ -63,36 +63,7 @@
 
 ## 🏗 System architecture
 
-```mermaid
-flowchart LR
-  A["Landing page<br/><code>/</code>"] -->|"Get started"| B["Folder gate"]
-  B --> C["App shell<br/><code>/app</code>"]
-  C --> D1["Dashboard"]
-  C --> D2["Deck page"]
-  C --> D3["Study session"]
-  C --> D4["Folders"]
-  C --> D5["Import / Export"]
-  C --> D6["Settings"]
-
-  D1 --> S["Zustand store"]
-  D2 --> S
-  D3 --> S
-  D4 --> S
-  D5 --> S
-  D6 --> S
-
-  S --> FS["FSRS-style scheduler"]
-  S --> MD["Markdown renderer"]
-  S --> BR["Local disk bridge"]
-  BR --> DISK["Your folder<br/><code>lumina-cards.json</code><br/><code>media/</code>"]
-
-  classDef entry fill:#8b5cf6,stroke:#c4b5fd,color:white,stroke-width:2px;
-  classDef core fill:#22d3ee,stroke:#67e8f9,color:#082f49,stroke-width:2px;
-  classDef disk fill:#34d399,stroke:#6ee7b7,color:#052e2b,stroke-width:2px;
-  class A,B entry;
-  class S,FS,MD,BR core;
-  class DISK disk;
-```
+![System architecture](docs/diagrams/architecture.svg)
 
 The landing page is a pure entry point. All study state lives behind `/app`, and every mutation flows through one store before being autosaved to your chosen local folder.
 
@@ -147,31 +118,7 @@ $$
 
 ## 🔁 The study loop
 
-```mermaid
-flowchart TD
-  Start([Open deck]) --> Due["Collect due cards"]
-  Due --> Empty{"Any cards due?"}
-  Empty -- No --> Done([Session complete])
-  Empty -- Yes --> Show["Show question"]
-  Show --> Reveal["Reveal answer"]
-  Reveal --> Grade{"Rate recall"}
-  Grade -- Again --> R1["Reset step<br/>short interval"]
-  Grade -- Hard --> R2["Small gain<br/>difficulty +"]
-  Grade -- Good --> R3["Target interval"]
-  Grade -- Easy --> R4["Large gain<br/>long interval"]
-  R1 --> Schedule["Update S, D, R<br/>compute next due date"]
-  R2 --> Schedule
-  R3 --> Schedule
-  R4 --> Schedule
-  Schedule --> More{"More cards?"}
-  More -- Yes --> Show
-  More -- No --> Summary([Session summary])
-
-  classDef good fill:#34d399,stroke:#6ee7b7,color:#052e2b,stroke-width:2px;
-  classDef bad fill:#fb7185,stroke:#fda4af,color:#4c0519,stroke-width:2px;
-  class R3,R4,Done,Summary good;
-  class R1 bad;
-```
+![The study loop](docs/diagrams/study-loop.svg)
 
 Keyboard-first review: `Space` flips, `1`–`4` grade, `←` flips back.
 
@@ -181,30 +128,7 @@ Keyboard-first review: `Space` flips, `1`–`4` grade, `←` flips back.
 
 Folders are real tree nodes. Decks can live at any depth, and paths like `STEM / Biology` are created automatically on import.
 
-```mermaid
-flowchart TD
-  Library["Library"] --> STEM["STEM"]
-  Library --> Humanities["Humanities"]
-  Library --> Languages["Languages"]
-  Library --> Tour["Product Tour"]
-
-  STEM --> Math["Mathematics"]
-  STEM --> Bio["Biology"]
-  STEM --> CS["Computer Science"]
-
-  Math --> QF["Quadratic Formula"]
-  Bio --> Cells["Cell Structure"]
-  CS --> Algo["Algorithms"]
-
-  Humanities --> History["World History"]
-  Languages --> Japanese["Japanese Basics"]
-  Tour --> Diagrams["Diagrams and SVG"]
-
-  classDef folder fill:#8b5cf6,stroke:#c4b5fd,color:white,stroke-width:2px;
-  classDef deck fill:#22d3ee,stroke:#67e8f9,color:#082f49,stroke-width:2px;
-  class STEM,Humanities,Languages,Tour,Math,Bio,CS,History,Japanese folder;
-  class QF,Cells,Algo,Diagrams deck;
-```
+![Nested folder and deck structure](docs/diagrams/folder-tree.svg)
 
 `ensureFolderPath()` reuses folders case-insensitively under the same parent, so repeated imports never create duplicates.
 
@@ -214,20 +138,7 @@ flowchart TD
 
 Every card is authored in Markdown and rendered through a sanitized, diagram-aware pipeline.
 
-```mermaid
-flowchart LR
-  MD["Markdown source"] --> GFM["remark-gfm<br/>tables · tasks · strikethrough"]
-  GFM --> MATH["remark-math + rehype-katex<br/>$inline$ and $$block$$"]
-  MATH --> RAW["rehype-raw<br/>media tags"]
-  RAW --> DIAG["Mermaid + inline SVG"]
-  DIAG --> PURIFY["DOMPurify allowlist"]
-  PURIFY --> VIEW["Card preview / study view"]
-
-  classDef code fill:#22d3ee,stroke:#67e8f9,color:#082f49,stroke-width:2px;
-  classDef safe fill:#34d399,stroke:#6ee7b7,color:#052e2b,stroke-width:2px;
-  class GFM,MATH,RAW,DIAG code;
-  class PURIFY,VIEW safe;
-```
+![Card rendering pipeline](docs/diagrams/card-pipeline.svg)
 
 Supported content includes:
 
@@ -242,20 +153,7 @@ Supported content includes:
 
 ## 📥 Import / export flow
 
-```mermaid
-flowchart LR
-  IN["CSV · TSV · MD<br/>JSON · ZIP · Anki TSV · text"] --> DETECT["Format detector"]
-  DETECT --> PARSE["Parser"]
-  PARSE --> BUNDLE["Deck + folder bundle"]
-  BUNDLE --> ENSURE["ensureFolderPath()"]
-  ENSURE --> STORE["Zustand store"]
-  STORE --> OUT["Exporters<br/>MD · CSV · Anki TSV · JSON backup"]
-
-  classDef in fill:#8b5cf6,stroke:#c4b5fd,color:white,stroke-width:2px;
-  classDef out fill:#34d399,stroke:#6ee7b7,color:#052e2b,stroke-width:2px;
-  class IN,DETECT,PARSE in;
-  class STORE,OUT out;
-```
+![Import and export flow](docs/diagrams/import-export.svg)
 
 A single Markdown bundle can create dozens of decks, nested folders, colors, descriptions, tags and cards in one click.
 
@@ -263,33 +161,17 @@ A single Markdown bundle can create dozens of decks, nested folders, colors, des
 
 ## 💾 Local-first persistence
 
-```mermaid
-sequenceDiagram
-  participant U as You
-  participant A as Lumina app
-  participant S as Store
-  participant B as Local bridge
-  participant D as Your folder
-
-  U->>A: Choose a local folder
-  A->>B: /api/local/choose
-  B->>D: Verify and create media/
-  D-->>B: Ready
-  B-->>A: Folder path
-  A->>S: Load lumina-cards.json
-  S-->>A: Folders, decks, cards, reviews
-  U->>S: Create / edit / review
-  S->>B: Autosave JSON + media
-  B->>D: Write files
-  D-->>B: OK
-  B-->>A: Saved
-```
+![Local-first persistence flow](docs/diagrams/local-persistence.svg)
 
 Nothing is stored in `localStorage` or `IndexedDB`. Only a reconnect hint is remembered; your collection itself stays as real files on disk.
 
 ---
 
 ## 🚀 Quick start
+
+**Windows (easiest):** extract the ZIP, then double-click **`RUN.bat`**. On first launch it installs dependencies automatically and opens the app in your browser. You need [Node.js 18+](https://nodejs.org/) installed.
+
+**Manual / any OS:**
 
 ```bash
 npm install
@@ -373,9 +255,12 @@ Agents should load the skill, author a `.md` bundle, validate it, then smoke-tes
 
 ```text
 lumina-cards/
+├── docs/
+│   └── diagrams/                # committed static SVG diagram assets
 ├── public/
 │   ├── logo.png                 # custom brand logo + favicon
 │   └── sample-decks.md          # 7-deck / 35-card showcase bundle
+├── RUN.bat                      # one-click launcher for Windows
 ├── src/
 │   ├── components/              # Logo, Sidebar, Topbar, MarkdownView, CardEditor, Mermaid
 │   ├── lib/                     # scheduler, stats, importers, exporters, media, folders, disk
