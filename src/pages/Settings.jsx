@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import {
   Activity,
   BookOpen,
+  CalendarDays,
   Check,
   Database,
   Download,
@@ -109,6 +110,8 @@ export default function Settings() {
   const [accent, setAccent] = useState('#8b5cf6')
   const [reduceMotion, setReduceMotion] = useState(false)
   const [goalDraft, setGoalDraft] = useState(String(settings.dailyGoal ?? 20))
+  const [limitDeckId, setLimitDeckId] = useState('')
+  const [limitDraft, setLimitDraft] = useState('')
   const [resetStep, setResetStep] = useState(0)
   const [resetText, setResetText] = useState('')
   const restoreRef = useRef(null)
@@ -134,6 +137,38 @@ export default function Settings() {
   const changeRetention = (value) => {
     setSetting('retention', value)
     toast(`Desired retention: ${Math.round(value * 100)}%`, { id: 'retention-toast', duration: 900, icon: '🎯' })
+  }
+
+  const chooseLimitDeck = (id) => {
+    setLimitDeckId(id)
+    const current = settings.deckLimits?.[id]
+    setLimitDraft(current == null ? '' : String(current))
+  }
+
+  const commitDeckLimit = () => {
+    if (!limitDeckId) return
+    const limits = { ...(settings.deckLimits || {}) }
+    const raw = String(limitDraft).trim()
+    if (!raw) {
+      delete limits[limitDeckId]
+      setSetting('deckLimits', limits)
+      toast.success(`Daily limit cleared for ${decks.find((d) => d.id === limitDeckId)?.name || 'deck'}`)
+      return
+    }
+    const value = Math.min(999, Math.max(1, Math.round(Number(raw) || 1)))
+    setLimitDraft(String(value))
+    if (limits[limitDeckId] === value) return
+    limits[limitDeckId] = value
+    setSetting('deckLimits', limits)
+    toast.success(`Daily limit set to ${value} cards`)
+  }
+
+  const clearDeckLimit = (id) => {
+    const limits = { ...(settings.deckLimits || {}) }
+    delete limits[id]
+    setSetting('deckLimits', limits)
+    if (limitDeckId === id) setLimitDraft('')
+    toast.success('Daily limit cleared')
   }
 
   const toggle = (key, label) => {
@@ -287,6 +322,73 @@ export default function Settings() {
                   className="mt-3 w-full accent-violet-500"
                 />
                 <div className="mt-1 flex justify-between text-[10px] text-white/30"><span>80% · faster</span><span>97% · thorough</span></div>
+              </div>
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-200">
+                  <CalendarDays size={17} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-white">Per-deck daily card count</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-white/45">
+                    Choose a deck and set how many SRS-priority cards to study each day. Leave the count blank for unlimited.
+                  </p>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="label" htmlFor="deck-limit-deck">Deck</label>
+                      <select
+                        id="deck-limit-deck"
+                        className="input"
+                        value={limitDeckId}
+                        onChange={(e) => chooseLimitDeck(e.target.value)}
+                      >
+                        <option value="">Choose a deck…</option>
+                        {decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="label" htmlFor="deck-limit-count">Cards / day</label>
+                      <div className="relative">
+                        <input
+                          id="deck-limit-count"
+                          type="number"
+                          min="1"
+                          max="999"
+                          className="input pr-20 disabled:opacity-50"
+                          placeholder="Unlimited"
+                          disabled={!limitDeckId}
+                          value={limitDraft}
+                          onChange={(e) => setLimitDraft(e.target.value)}
+                          onBlur={commitDeckLimit}
+                          onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
+                        />
+                        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white/35">cards / day</span>
+                      </div>
+                    </div>
+                  </div>
+                  {Object.keys(settings.deckLimits || {}).length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {Object.entries(settings.deckLimits).map(([id, value]) => {
+                        const deck = decks.find((d) => d.id === id)
+                        return (
+                          <span key={id} className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/20 bg-violet-500/10 px-2.5 py-1 text-[11px] text-violet-100">
+                            {deck?.name || id} · {value}
+                            <button
+                              type="button"
+                              aria-label={`Clear ${deck?.name || id} daily limit`}
+                              className="text-violet-200/60 transition hover:text-white"
+                              onClick={() => clearDeckLimit(id)}
+                            >
+                              ×
+                            </button>
+                          </span>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 

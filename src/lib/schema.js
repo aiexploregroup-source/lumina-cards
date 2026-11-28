@@ -9,6 +9,7 @@ export const LIMITS = {
   maxAttachments: 40,
   maxNameLength: 200,
   maxCards: 20_000,
+  maxDeckLimit: 999,
 }
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i
@@ -46,8 +47,21 @@ const attachments = (value) => (Array.isArray(value) ? value : [])
   .filter((a) => /^(data:|https?:\/\/|media\/)/.test(a))
   .slice(0, LIMITS.maxAttachments)
 
+const deckLimits = (value) => {
+  const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {}
+  const out = {}
+  for (const [rawId, rawValue] of Object.entries(source)) {
+    const id = String(rawId).replace(/[^A-Za-z0-9_-]/g, '')
+    if (!SAFE_ID.test(id) || rawValue == null || rawValue === '') continue
+    const n = number(rawValue, null, 1, LIMITS.maxDeckLimit)
+    if (n !== null) out[id] = Math.round(n)
+  }
+  return out
+}
+
 export const DEFAULT_SETTINGS = {
   dailyGoal: 20,
+  deckLimits: {},
   theme: 'dark',
   showHints: true,
   autoAdvance: false,
@@ -59,6 +73,7 @@ export function normalizeSettings(value) {
   const s = value && typeof value === 'object' ? value : {}
   return {
     dailyGoal: number(s.dailyGoal, DEFAULT_SETTINGS.dailyGoal, 1, 500),
+    deckLimits: deckLimits(s.deckLimits),
     theme: s.theme === 'light' || s.theme === 'dark' ? s.theme : DEFAULT_SETTINGS.theme,
     showHints: bool(s.showHints, DEFAULT_SETTINGS.showHints),
     autoAdvance: bool(s.autoAdvance, DEFAULT_SETTINGS.autoAdvance),

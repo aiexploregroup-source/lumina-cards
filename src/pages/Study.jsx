@@ -23,7 +23,7 @@ import {
 import MarkdownView from '../components/MarkdownView'
 import CardEditor from '../components/CardEditor'
 import Modal from '../components/Modal'
-import { useStore, selectDueCards, selectDeckStats } from '../store/useStore'
+import { useStore, selectDueCards, selectDeckStats, selectStudyQueue, selectRemainingToday } from '../store/useStore'
 
 const RATINGS = [
   {
@@ -109,6 +109,7 @@ export default function Study() {
 
   const cards = useStore((s) => s.cards)
   const decks = useStore((s) => s.decks)
+  const reviews = useStore((s) => s.reviews)
   const settings = useStore((s) => s.settings)
   const hydrated = useStore((s) => s.hydrated)
   const reviewCard = useStore((s) => s.reviewCard)
@@ -117,7 +118,16 @@ export default function Study() {
 
   const scopeId = !deckId || deckId === 'all' ? undefined : deckId
 
-  const dueCards = useMemo(() => selectDueCards({ cards }, scopeId), [cards, scopeId])
+  const rawDue = useMemo(() => selectDueCards({ cards }, scopeId), [cards, scopeId])
+  const dueCards = useMemo(
+    () => selectStudyQueue({ cards, reviews, settings }, scopeId),
+    [cards, reviews, settings, scopeId],
+  )
+  const remainingToday = useMemo(
+    () => selectRemainingToday({ cards, decks, reviews, settings }, scopeId),
+    [cards, decks, reviews, settings, scopeId],
+  )
+  const limitReached = remainingToday === 0 && rawDue.length > 0
   const deckCards = useMemo(
     () => cards.filter((c) => !scopeId || c.deckId === scopeId),
     [cards, scopeId],
@@ -128,8 +138,8 @@ export default function Study() {
     if (scopeId) return selectDeckStats({ cards }, scopeId)
     const learned = cards.filter((c) => (c.sched?.reps || 0) >= 2).length
     const mastered = cards.filter((c) => (c.sched?.interval || 0) >= 21).length
-    return { total: cards.length, due: dueCards.length, learned, mastered }
-  }, [cards, scopeId, dueCards.length])
+    return { total: cards.length, due: rawDue.length, learned, mastered }
+  }, [cards, scopeId, rawDue.length])
 
   const [session, setSession] = useState(() => newSession(dueCards))
   const [now, setNow] = useState(() => Date.now())
@@ -144,13 +154,13 @@ export default function Study() {
     if (advanceRef.current) clearTimeout(advanceRef.current)
     advanceRef.current = null
     const state = useStore.getState()
-    const due = selectDueCards(state, !deckId || deckId === 'all' ? undefined : deckId)
+    const due = selectStudyQueue(state, !deckId || deckId === 'all' ? undefined : deckId)
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSession(newSession(due))
     setEditing(false)
     setConfirmReset(false)
     setRatingPending(false)
-  }, [deckId, hydrated])
+  }, [deckId, hydrated, settings])
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
@@ -337,6 +347,7 @@ export default function Study() {
               <span className="text-white">{session.queue.length}</span>
             </div>
             <div className="flex items-center gap-4 text-white/50">
+              <span className="hidden items-center gap-1.5 md:flex"><CalendarClock size={13} /> {remainingToday} left today</span>
               <span className="hidden items-center gap-1.5 sm:flex"><Timer size={13} /> {formatDuration(now - session.startTime)}</span>
               <span className="flex items-center gap-1.5"><Zap size={13} className="text-violet-300" /> {accuracy}% accuracy</span>
             </div>
@@ -369,10 +380,21 @@ export default function Study() {
                 <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 shadow-[0_0_50px_-15px_rgba(52,211,153,.7)]">
                   <CheckCircle2 size={40} strokeWidth={1.6} />
                 </div>
-                <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">All caught up!</h2>
+                <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+                  {limitReached ? 'Daily limit reached' : 'All caught up!'}
+                </h2>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/55">
-                  Every card in <span className="font-semibold text-white/80">{deckName}</span> is done for now.
-                  Your memory is getting stronger — come back when the next cards are due.
+                  {limitReached ? (
+                    <>
+                      You’ve finished today’s card count for <span className="font-semibold text-white/80">{deckName}</span>.
+                      Come back tomorrow, or study the remaining cards anyway.
+                    </>
+                  ) : (
+                    <>
+                      Every card in <span className="font-semibold text-white/80">{deckName}</span> is done for now.
+                      Your memory is getting stronger — come back when the next cards are due.
+                    </>
+                  )}
                 </p>
 
                 <div className="mx-auto mt-8 max-w-sm rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -398,7 +420,7 @@ export default function Study() {
                 <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                   {deckCards.length > 0 && (
                     <button type="button" className="btn-primary" onClick={() => startSession(deckCards)}>
-                      <RotateCcw size={16} /> Study all anyway <span className="text-white/60">({deckCards.length})</span>
+                      <RotateCcw size={16} /> Study all anyway <span className="text-white/60">· ignores today’s limit ({deckCards.length})</span>
                     </button>
                   )}
                   <button type="button" className="btn-ghost" onClick={() => navigate('/app')}>

@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { schedule, makeSched } from '../lib/scheduler'
 import { descendantsOf } from '../lib/folders'
+import { applyDailyLimits, remainingForDeck, reviewsTodayByDeck, srsPriority } from '../lib/dailyLimits'
 import { normalizeCollection, normalizeSettings, DEFAULT_SETTINGS, newId } from '../lib/schema'
 
 export const uid = newId
@@ -13,7 +14,7 @@ const seed = () => ({
   decks: [],
   cards: [],
   reviews: [],
-  settings: { ...DEFAULT_SETTINGS },
+  settings: { ...DEFAULT_SETTINGS, deckLimits: { ...DEFAULT_SETTINGS.deckLimits } },
 })
 
 export const useStore = create((set) => ({
@@ -39,11 +40,14 @@ export const useStore = create((set) => ({
           const doomed = descendantsOf(id, s.folders)
           const decksToDelete = new Set(s.decks.filter((d) => doomed.has(d.folderId)).map((d) => d.id))
           const cardsToDelete = new Set(s.cards.filter((c) => decksToDelete.has(c.deckId)).map((c) => c.id))
+          const deckLimits = { ...s.settings.deckLimits }
+          decksToDelete.forEach((deckId) => delete deckLimits[deckId])
           return {
             folders: s.folders.filter((f) => !doomed.has(f.id)),
             decks: s.decks.filter((d) => !decksToDelete.has(d.id)),
             cards: s.cards.filter((c) => !cardsToDelete.has(c.id)),
             reviews: s.reviews.filter((r) => !cardsToDelete.has(r.cardId)),
+            settings: { ...s.settings, deckLimits },
           }
         }),
 
@@ -57,10 +61,13 @@ export const useStore = create((set) => ({
       deleteDeck: (id) =>
         set((s) => {
           const cardsToDelete = new Set(s.cards.filter((c) => c.deckId === id).map((c) => c.id))
+          const deckLimits = { ...s.settings.deckLimits }
+          delete deckLimits[id]
           return {
             decks: s.decks.filter((d) => d.id !== id),
             cards: s.cards.filter((c) => !cardsToDelete.has(c.id)),
             reviews: s.reviews.filter((r) => !cardsToDelete.has(r.cardId)),
+            settings: { ...s.settings, deckLimits },
           }
         }),
 
@@ -113,8 +120,8 @@ export const useStore = create((set) => ({
 // ---------- Selectors ----------
 const dueAt = (card) => (Number.isFinite(card?.sched?.due) ? card.sched.due : 0)
 
-export const selectDueCards = (s, deckId) =>
-  s.cards.filter((c) => (!deckId || c.deckId === deckId) && dueAt(c) <= Date.now())
+export const selectDueCards = (s, deckId, now = Date.now()) =>
+  s.cards.filter((c) => (!deckId || c.deckId === deckId) && dueAt(c) <= now)
 
 export const selectDeckStats = (s, deckId) => {
   const cards = s.cards.filter((c) => c.deckId === deckId)
@@ -122,4 +129,40 @@ export const selectDeckStats = (s, deckId) => {
   const learned = cards.filter((c) => Number(c?.sched?.reps) >= 2).length
   const mastered = cards.filter((c) => Number(c?.sched?.interval) >= 21).length
   return { total: cards.length, due, learned, mastered }
+}
+
+/**
+ * Due cards ordered by SRS priority and capped by each deck's daily count.
+ * Pass `bypassLimit: true` for an explicit "study all" action.
+ */
+export const selectStudyQueue = (s, deckId, options = {}) => {
+  const cards = s.cards || []
+  const now = options.now ?? Date.now()
+  const ordered = srsPriority(selectDueCards({ cards }, deckId, now))
+  if (options.bypassLimit) return ordered
+  const studied = reviewsTodayByDeck(s.reviews, cards, now)
+  return applyDailyLimits(ordered, s.settings?.deckLimits || {}, studied)
+}
+
+/** Cards still available today, per deck, capped by that deck's daily count. */
+export const selectRemainingByDeck = (s, deckIds = [], options = {}) => {
+  const cards = s.cards || []
+  const now = options.now ?? Date.now()
+  const studied = reviewsTodayByDeck(s.reviews, cards, now)
+  const limits = s.settings?.deckLimits || {}
+  const out = {}
+  for (const id of deckIds) {
+    const due = selectDueCards({ cards }, id, now).length
+    out[id] = Math.min(due, remainingForDeck(limits[id], studied.get(id) || 0))
+  }
+  return out
+}
+
+/** Total cards still available today in a deck, or across all decks. */
+export const selectRemainingToday = (s, deckId, options = {}) => {
+  const ids = deckId
+    ? [deckId]
+    : (s.decks || []).map((d) => d.id)
+  const byDeck = selectRemainingByDeck(s, ids, options)
+  return ids.reduce((sum, id) => sum + (byDeck[id] || 0), 0)
 }
