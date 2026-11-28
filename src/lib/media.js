@@ -1,7 +1,18 @@
 // Media helpers — convert user files into embedded data URLs so cards stay portable.
 
+export const MAX_MEDIA_BYTES = 12 * 1024 * 1024
+const MAX_SVG_CHARS = 500_000
+const ALLOWED_MEDIA = /^(image\/(png|jpeg|gif|webp|svg\+xml)|audio\/(mpeg|mp4|wav|ogg|webm|x-wav)|video\/(mp4|webm|quicktime))$/
+
+function assertMediaFile(file) {
+  if (!file) throw new Error('No file selected.')
+  if (file.size > MAX_MEDIA_BYTES) throw new Error(`Media files must be under ${Math.round(MAX_MEDIA_BYTES / 1024 / 1024)} MB.`)
+  if (!ALLOWED_MEDIA.test(file.type) && !isSvg(file)) throw new Error('Unsupported media type. Use images, audio or video.')
+}
+
 export const fileToDataUrl = (file) =>
   new Promise((resolve, reject) => {
+    assertMediaFile(file)
     const reader = new FileReader()
     reader.onload = () => resolve(reader.result)
     reader.onerror = reject
@@ -36,11 +47,17 @@ export const isAudio = (f) => /^audio\//.test(f.type)
 export const isVideo = (f) => /^video\//.test(f.type)
 
 export async function fileToMarkdown(file) {
+  assertMediaFile(file)
   const name = file.name.replace(/[\[\]]/g, '')
   if (isSvg(file)) {
     // Keep SVG vector data intact. MarkdownView sanitizes inline SVG before it
     // reaches the DOM, so scripts and event handlers are stripped automatically.
-    const svg = (await file.text()).replace(/^\s*<\?xml[\s\S]*?\?>\s*/i, '').trim()
+    const svg = (await file.text())
+      .replace(/^\s*<\?xml[\s\S]*?\?>\s*/i, '')
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .slice(0, MAX_SVG_CHARS)
+      .trim()
+    if (!/^<svg[\s>]/i.test(svg)) throw new Error('That SVG file is not valid.')
     return `\n\n${svg}\n\n`
   }
   if (isImage(file)) {

@@ -13,7 +13,7 @@ where node >nul 2>nul
 if errorlevel 1 (
   echo [ERROR] Node.js was not found on this computer.
   echo.
-  echo Lumina Cards needs Node.js 18 or newer to run.
+  echo Lumina Cards needs Node.js 20.19 or newer to run (22 LTS recommended).
   echo 1. Download it from https://nodejs.org/
   echo 2. Install it with the default options.
   echo 3. Run this RUN.bat file again.
@@ -22,10 +22,23 @@ if errorlevel 1 (
   exit /b 1
 )
 
-for /f "tokens=1 delims=." %%v in ('node -v') do set "NODEMAJOR=%%v"
+for /f "tokens=1,2 delims=." %%v in ('node -v') do (
+  set "NODEMAJOR=%%v"
+  set "NODEMINOR=%%w"
+)
 set "NODEMAJOR=%NODEMAJOR:v=%"
-if %NODEMAJOR% LSS 18 (
-  echo [ERROR] Node.js 18 or newer is required.
+if %NODEMAJOR% LSS 20 (
+  echo [ERROR] Node.js 20.19 or newer is required.
+  echo Found version:
+  node -v
+  echo.
+  echo Please update Node.js from https://nodejs.org/
+  echo.
+  pause
+  exit /b 1
+)
+if %NODEMAJOR% EQU 20 if %NODEMINOR% LSS 19 (
+  echo [ERROR] Node.js 20.19 or newer is required.
   echo Found version:
   node -v
   echo.

@@ -1,12 +1,11 @@
 import { create } from 'zustand'
 import { schedule, makeSched } from '../lib/scheduler'
 import { descendantsOf } from '../lib/folders'
+import { normalizeCollection, normalizeSettings, DEFAULT_SETTINGS, newId } from '../lib/schema'
 
-export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)
+export const uid = newId
 
 export { makeSched }
-
-const DEFAULT_SETTINGS = { dailyGoal: 20, theme: 'dark', showHints: true, autoAdvance: false, sidebarCollapsed: false, retention: 0.9 }
 
 // A fresh collection starts completely empty — no demo decks or sample cards.
 const seed = () => ({
@@ -24,14 +23,7 @@ export const useStore = create((set) => ({
 
   // Loaded from the user's chosen local folder (never from browser storage).
   hydrateFromDisk: (data) =>
-    set({
-      folders: Array.isArray(data.folders) ? data.folders : [],
-      decks: Array.isArray(data.decks) ? data.decks : [],
-      cards: Array.isArray(data.cards) ? data.cards : [],
-      reviews: Array.isArray(data.reviews) ? data.reviews : [],
-      settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
-      hydrated: true,
-    }),
+    set({ ...normalizeCollection(data), hydrated: true }),
 
       // ---------- Folders ----------
       addFolder: (name, color = '#8b5cf6', parentId = null) =>
@@ -100,31 +92,34 @@ export const useStore = create((set) => ({
       // ---------- Bulk import / settings ----------
       importData: (data, mode = 'merge') =>
         set((s) => {
-          if (mode === 'replace') return { folders: data.folders || [], decks: data.decks || [], cards: data.cards || [], reviews: data.reviews || [] }
+          const incoming = normalizeCollection(data)
+          if (mode === 'replace') return incoming
           const mergeById = (a, b) => {
             const map = new Map(a.map((x) => [x.id, x]))
             b.forEach((x) => map.set(x.id, x))
             return [...map.values()]
           }
           return {
-            folders: mergeById(s.folders, data.folders || []),
-            decks: mergeById(s.decks, data.decks || []),
-            cards: mergeById(s.cards, data.cards || []),
-            reviews: [...s.reviews, ...(data.reviews || [])],
+            folders: mergeById(s.folders, incoming.folders),
+            decks: mergeById(s.decks, incoming.decks),
+            cards: mergeById(s.cards, incoming.cards),
+            reviews: [...s.reviews, ...incoming.reviews],
           }
         }),
-      setSetting: (key, value) => set((s) => ({ settings: { ...s.settings, [key]: value } })),
+      setSetting: (key, value) => set((s) => ({ settings: normalizeSettings({ ...s.settings, [key]: value }) })),
   resetAll: () => set({ ...seed(), reviews: [] }),
 }))
 
 // ---------- Selectors ----------
+const dueAt = (card) => (Number.isFinite(card?.sched?.due) ? card.sched.due : 0)
+
 export const selectDueCards = (s, deckId) =>
-  s.cards.filter((c) => (!deckId || c.deckId === deckId) && c.sched.due <= Date.now())
+  s.cards.filter((c) => (!deckId || c.deckId === deckId) && dueAt(c) <= Date.now())
 
 export const selectDeckStats = (s, deckId) => {
   const cards = s.cards.filter((c) => c.deckId === deckId)
-  const due = cards.filter((c) => c.sched.due <= Date.now()).length
-  const learned = cards.filter((c) => c.sched.reps >= 2).length
-  const mastered = cards.filter((c) => c.sched.interval >= 21).length
+  const due = cards.filter((c) => dueAt(c) <= Date.now()).length
+  const learned = cards.filter((c) => Number(c?.sched?.reps) >= 2).length
+  const mastered = cards.filter((c) => Number(c?.sched?.interval) >= 21).length
   return { total: cards.length, due, learned, mastered }
 }

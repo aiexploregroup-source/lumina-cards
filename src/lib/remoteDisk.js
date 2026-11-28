@@ -2,7 +2,7 @@
 
 const api = async (route, options) => {
   const res = await fetch(`/api/local/${route}`, {
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Lumina-Local': '1' },
     ...options,
   })
   const body = await res.json().catch(() => ({}))

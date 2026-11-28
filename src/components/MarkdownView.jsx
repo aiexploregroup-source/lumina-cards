@@ -16,8 +16,7 @@ const svgTags = [
   'svg', 'g', 'defs', 'title', 'desc', 'symbol', 'use', 'marker', 'pattern',
   'clipPath', 'mask', 'filter', 'linearGradient', 'radialGradient', 'stop',
   'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon',
-  'text', 'tspan', 'textPath', 'image', 'foreignObject', 'style', 'switch',
-  'view', 'animate', 'animateTransform', 'animateMotion', 'mpath',
+  'text', 'tspan', 'textPath',
   'feGaussianBlur', 'feOffset', 'feMerge', 'feMergeNode', 'feColorMatrix',
   'feComponentTransfer', 'feFuncR', 'feFuncG', 'feFuncB', 'feFuncA',
   'feBlend', 'feComposite', 'feFlood', 'feDropShadow', 'feMorphology',
@@ -48,8 +47,6 @@ const customSchema = {
   ...defaultSchema,
   ancestors: {
     ...(defaultSchema.ancestors || {}),
-    style: ['svg'],
-    foreignObject: ['svg'],
   },
   tagNames: [
     ...(defaultSchema.tagNames || []),
@@ -57,7 +54,6 @@ const customSchema = {
     'video',
     'audio',
     'source',
-    'iframe',
     'table',
     'thead',
     'tbody',
@@ -86,11 +82,10 @@ const customSchema = {
       ...svgAttributes,
     ],
     img: [...(defaultSchema.attributes?.img || []), ...mediaAttributes],
-    video: [...mediaAttributes, 'className', 'id', 'style', /^data-/],
-    audio: [...mediaAttributes, 'className', 'id', 'style', /^data-/],
-    source: [...mediaAttributes, 'className', 'id', 'style', /^data-/],
-    iframe: ['src', 'width', 'height', 'allow', 'allowFullScreen', 'allowfullscreen', 'frameborder', 'className', 'id', 'style', /^data-/],
-    input: ['type', 'checked', 'disabled', 'className', 'id', 'style', /^data-/],
+    video: [...mediaAttributes, 'className', 'id', /^data-/],
+    audio: [...mediaAttributes, 'className', 'id', /^data-/],
+    source: [...mediaAttributes, 'className', 'id', /^data-/],
+    input: ['type', 'checked', 'disabled', 'className', 'id'],
     katex: ['className', 'style', /^data-/],
     annotation: ['encoding', 'className', 'style', /^data-/],
   },
@@ -103,7 +98,7 @@ const customSchema = {
         [...new Set([...(Array.isArray(values) ? values : []), 'http', 'https'])],
       ])
     ),
-    src: [...new Set([...(defaultSchema.protocols?.src || []), 'http', 'https', 'data', 'blob'])],
+    src: [...new Set([...(defaultSchema.protocols?.src || []), 'http', 'https', 'data'])],
     href: [...new Set([...(defaultSchema.protocols?.href || []), 'http', 'https', 'mailto'])],
     xlinkHref: ['http', 'https'],
   },
@@ -142,9 +137,6 @@ const components = {
   audio: ({ node: _node, ...props }) => (
     <audio {...props} className="w-full my-2" controls />
   ),
-  iframe: ({ node: _node, ...props }) => (
-    <iframe {...props} className="w-full rounded-xl border border-white/10 my-2 aspect-video" allowFullScreen />
-  ),
   pre: ({ node, children, ...props }) => {
     const first = React.Children.toArray(children)[0]
     if (first?.type === Mermaid || isDiagramNode(node)) return <>{children}</>
@@ -159,7 +151,7 @@ const components = {
   },
 }
 
-export default function MarkdownView({ content, className = '' }) {
+function MarkdownView({ content, className = '' }) {
   if (content === null || content === undefined || String(content).trim() === '') {
     return <div className={`md ${className}`} />
   }
@@ -176,3 +168,5 @@ export default function MarkdownView({ content, className = '' }) {
     </div>
   )
 }
+
+export default React.memo(MarkdownView)

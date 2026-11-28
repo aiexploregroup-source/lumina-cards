@@ -7,7 +7,7 @@
 ### Remember everything. Beautifully.
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Zustand](https://img.shields.io/badge/Zustand-4-764ABC)](https://zustand.docs.pmnd.rs/)
 [![FSRS-inspired](https://img.shields.io/badge/FSRS--inspired-4.5-8B5CF6)](src/lib/scheduler.js)
@@ -32,6 +32,7 @@
 - [Import / export flow](#-import--export-flow)
 - [Local-first persistence](#-local-first-persistence)
 - [Quick start](#-quick-start)
+- [Production deployment](#-production-deployment)
 - [Sample bundle](#-sample-bundle)
 - [Agent skill](#-agent-skill)
 - [Keyboard shortcuts](#-keyboard-shortcuts)
@@ -169,7 +170,7 @@ Nothing is stored in `localStorage` or `IndexedDB`. Only a reconnect hint is rem
 
 ## 🚀 Quick start
 
-**Windows (easiest):** extract the ZIP, then double-click **`RUN.bat`**. On first launch it installs dependencies automatically and opens the app in your browser. You need [Node.js 18+](https://nodejs.org/) installed.
+**Windows (easiest):** extract the ZIP, then double-click **`RUN.bat`**. On first launch it installs dependencies automatically and opens the app in your browser. You need [Node.js 20.19+](https://nodejs.org/) installed (22 LTS recommended).
 
 **Manual / any OS:**
 
@@ -188,17 +189,48 @@ On first app launch:
 Production build and checks:
 
 ```bash
-npm run lint
-npm run validate:decks
-npm run build
-npm run preview
+npm run check          # lint + unit tests + deck validation + production build
+npm run audit          # npm audit (expect 0 vulnerabilities)
+npm run preview        # local preview at http://localhost:4173
 ```
+
+The dev server and local preview bind to `127.0.0.1` only. The local disk bridge (`/api/local/*`) requires a same-origin `X-Lumina-Local: 1` header and rejects cross-origin requests; it is for local use, not a public multi-user API.
+
+To restrict which folders the local bridge may use, set `LUMINA_DATA_ROOTS` to one or more absolute paths separated by your OS path delimiter (`;` on Windows, `:` on macOS/Linux) before starting Vite. When unset, any folder path is allowed.
+
+---
+
+## 🚀 Production deployment
+
+`npm run build` emits a static SPA in `dist/`. Deploy the folder as-is; no server-side runtime is required for the static app. Because routes such as `/app` and `/deck/:id` are real URLs, configure your host to rewrite unknown paths to `/index.html`.
+
+Included configurations:
+
+| Host | File | Notes |
+|---|---|---|
+| Netlify / Cloudflare Pages | `public/_redirects`, `public/_headers` | Copied into `dist/` during build; SPA fallback + security headers |
+| Vercel | `vercel.json` | SPA rewrite + security headers |
+| Nginx | `deploy/nginx.conf` | `try_files $uri /index.html` + security headers |
+
+If your app is served below a subpath (for example `/cards/`), set `base: '/cards/'` in `vite.config.js` before building.
+
+Security headers should include:
+
+```text
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+X-Frame-Options: DENY
+Permissions-Policy: geolocation=(), microphone=(), camera=()
+```
+
+> Do not expose the Vite dev/preview server with `--host 0.0.0.0`. It includes the local disk bridge, which is intentionally local-only.
 
 ---
 
 ## 📦 Sample bundle
 
-[`public/sample-decks.md`](public/sample-decks.md) is a ready-to-import showcase: **7 decks / 35 cards / 11 folder nodes**, including Mermaid diagrams and inline SVG. A fresh library always starts empty — import it whenever you want a full demo.
+[`public/sample-decks.md`](public/sample-decks.md) is a ready-to-import showcase: **7 decks / 35 cards / 11 folder nodes**, including Mermaid diagrams and inline SVG. [`public/amines-decks.md`](public/amines-decks.md) is a **96-card Amines master deck** with section-based tags, KaTeX equations and Mermaid pathways. A fresh library always starts empty — import either bundle whenever you want.
 
 ````markdown
 # Deck: Linear Algebra
@@ -258,8 +290,13 @@ lumina-cards/
 ├── docs/
 │   └── diagrams/                # committed static SVG diagram assets
 ├── public/
+│   ├── _headers                 # Netlify / Cloudflare security headers
+│   ├── _redirects               # SPA fallback for Netlify / Cloudflare
 │   ├── logo.png                 # custom brand logo + favicon
+│   ├── amines-decks.md          # 96-card Amines master bundle
 │   └── sample-decks.md          # 7-deck / 35-card showcase bundle
+├── deploy/nginx.conf            # production Nginx SPA + headers example
+├── vercel.json                  # Vercel SPA rewrite + headers
 ├── RUN.bat                      # one-click launcher for Windows
 ├── src/
 │   ├── components/              # Logo, Sidebar, Topbar, MarkdownView, CardEditor, Mermaid
