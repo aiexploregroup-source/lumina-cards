@@ -33,6 +33,7 @@
 - [Local-first persistence](#-local-first-persistence)
 - [Quick start](#-quick-start)
 - [Production deployment](#-production-deployment)
+  - [GitHub Pages](#github-pages)
 - [Sample bundle](#-sample-bundle)
 - [Agent skill](#-agent-skill)
 - [Keyboard shortcuts](#-keyboard-shortcuts)
@@ -223,8 +224,9 @@ Included configurations:
 | Netlify / Cloudflare Pages | `public/_redirects`, `public/_headers` | Copied into `dist/` during build; SPA fallback + security headers |
 | Vercel | `vercel.json` | SPA rewrite + security headers |
 | Nginx | `deploy/nginx.conf` | `try_files $uri /index.html` + security headers |
+| GitHub Pages | `.github/workflows/deploy-pages.yml`, `public/404.html` | Actions deployment, subpath base, SPA deep-link fallback |
 
-If your app is served below a subpath (for example `/cards/`), set `base: '/cards/'` in `vite.config.js` before building.
+If your app is served below a subpath (for example `/cards/`), build with `VITE_BASE=/cards/ npm run build` instead of editing `vite.config.js`.
 
 Security headers should include:
 
@@ -237,6 +239,14 @@ Permissions-Policy: geolocation=(), microphone=(), camera=()
 ```
 
 > Do not expose the Vite dev/preview server with `--host 0.0.0.0`. It includes the local disk bridge, which is intentionally local-only.
+
+### GitHub Pages
+
+**Live site:** https://aiexploregroup-source.github.io/lumina-cards/
+
+Pages is enabled with **GitHub Actions** as its source. Every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which verifies the app, builds it with `VITE_BASE=/lumina-cards/`, and publishes `dist/` with `actions/deploy-pages`. `public/404.html` and `public/spa-restore.js` make deep links such as `/lumina-cards/study/buuqewyvzqij` work on a project site.
+
+On the hosted build, Chrome/Edge users can still choose a local folder. Browsers without the File System Access API fall back to browser storage, so studying works across reloads; use **Import / Export** for portable backups. The localhost app keeps the full local-disk experience.
 
 ---
 

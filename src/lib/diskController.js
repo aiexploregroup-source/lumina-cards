@@ -7,9 +7,10 @@ import {
   saveToDisk, loadFromDisk, folderLabel,
 } from './disk'
 import { apiStatus, apiChoose, apiSave, apiLoad } from './remoteDisk'
+import { browserStorageSupported, loadBrowserState, saveBrowserState } from './browserStorage'
 
 let handle = null
-let mode = 'memory' // 'fsapi' | 'server' | 'memory'
+let mode = 'memory' // 'fsapi' | 'server' | 'browser' | 'memory'
 let folderName = null
 let lastSaved = null
 let sessionOnly = false
@@ -40,7 +41,8 @@ const persistedSlice = (s) => ({
 
 /** Called once at startup. Tells the UI which setup screen to show. */
 export async function initDisk() {
-  if (diskSupported()) {
+  const hasPicker = diskSupported()
+  if (hasPicker) {
     const saved = await getSavedHandle().catch(() => null)
     if (saved) {
       const granted = await saved.queryPermission({ mode: 'readwrite' }).catch(() => 'denied')
@@ -64,6 +66,19 @@ export async function initDisk() {
     }
     return { state: 'needs-folder' }
   } catch {
+    // Static hosting (e.g. GitHub Pages) has no Node bridge. In Chrome/Edge
+    // the folder picker still works, so offer it; elsewhere use browser
+    // storage so the hosted app remains usable across reloads.
+    if (hasPicker) {
+      mode = 'memory'
+      return { state: 'needs-folder' }
+    }
+    if (browserStorageSupported()) {
+      mode = 'browser'
+      folderName = 'This browser'
+      emit()
+      return { state: 'ready' }
+    }
     mode = 'memory'
     return { state: 'unsupported' }
   }
@@ -109,6 +124,7 @@ export async function saveNow() {
   let result = null
   if (mode === 'fsapi' && handle) result = await saveToDisk(handle, persistedSlice(useStore.getState()))
   else if (mode === 'server') result = await apiSave(persistedSlice(useStore.getState()))
+  else if (mode === 'browser') result = saveBrowserState(persistedSlice(useStore.getState()))
   else return null
   lastSaved = result?.savedAt || new Date().toISOString()
   emit()
@@ -118,7 +134,11 @@ export async function saveNow() {
 /** Load from the chosen folder, or create the initial data file there. */
 export async function loadIntoStore() {
   if (mode === 'memory') return
-  const data = mode === 'fsapi' ? await loadFromDisk(handle) : await apiLoad()
+  const data = mode === 'fsapi'
+    ? await loadFromDisk(handle)
+    : mode === 'server'
+      ? await apiLoad()
+      : loadBrowserState()
   if (data) useStore.getState().hydrateFromDisk(data)
   else {
     useStore.getState().setHydrated()

@@ -24,6 +24,9 @@ function securityHeadersPlugin() {
 }
 
 export default defineConfig({
+  // GitHub Pages serves a project site from /<repo-name>/. The deployment
+  // workflow sets VITE_BASE; local development keeps the root base.
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), securityHeadersPlugin(), localDataPlugin()],
   server: { host: '127.0.0.1', port: 5173 },
   preview: { host: '127.0.0.1', port: 4173 },

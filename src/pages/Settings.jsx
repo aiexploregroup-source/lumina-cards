@@ -453,15 +453,21 @@ export default function Settings() {
         </div>
 
         <div className="space-y-6">
-          {/* Local folder */}
-          <Panel icon={HardDrive} title="Local folder" subtitle="Your cards live in a folder you chose" delay={0.04} accent="text-emerald-300">
+          {/* Storage */}
+          <Panel
+            icon={HardDrive}
+            title={disk.mode === 'browser' ? 'Browser storage' : 'Local folder'}
+            subtitle={disk.mode === 'browser' ? 'Your cards are saved in this browser' : 'Your cards live in a folder you chose'}
+            delay={0.04}
+            accent="text-emerald-300"
+          >
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4">
               <div className="flex items-start gap-3">
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-300">
                   <FolderOpen size={19} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-white">Current folder</p>
+                  <p className="text-sm font-semibold text-white">{disk.mode === 'browser' ? 'Current storage' : 'Current folder'}</p>
                   <p className="mt-0.5 truncate text-xs text-emerald-100/70" title={disk.folderName || ''}>
                     {disk.folderName || (disk.sessionOnly ? 'Session only — nothing is saved' : 'Not connected')}
                   </p>
@@ -474,25 +480,35 @@ export default function Settings() {
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               <button
                 type="button"
-                onClick={() => saveNow().then(() => toast.success('Saved to your folder')).catch((e) => toast.error(e.message))}
+                onClick={() => saveNow().then(() => toast.success(disk.mode === 'browser' ? 'Saved in this browser' : 'Saved to your folder')).catch((e) => toast.error(e.message))}
                 className="btn-ghost justify-start"
               >
                 <Save size={15} className="text-emerald-300" /> Save now
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const p = disk.mode === 'server' ? window.prompt('Full folder path on this device:', disk.folderName || '') : undefined
-                  if (p === null) return
-                  changeFolder(p).then((h) => toast.success(`Now using ${h.name}`)).catch((e) => toast.error(e.message || 'Cancelled'))
-                }}
-                className="btn-ghost justify-start"
-              >
-                <FolderOpen size={15} className="text-violet-300" /> Change folder
-              </button>
+              {disk.mode === 'browser' ? (
+                <div className="btn-ghost !cursor-default justify-start opacity-70">
+                  <FolderOpen size={15} className="text-violet-300" /> Hosted browser storage
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const p = disk.mode === 'server' ? window.prompt('Full folder path on this device:', disk.folderName || '') : undefined
+                    if (p === null) return
+                    changeFolder(p).then((h) => toast.success(`Now using ${h.name}`)).catch((e) => toast.error(e.message || 'Cancelled'))
+                  }}
+                  className="btn-ghost justify-start"
+                >
+                  <FolderOpen size={15} className="text-violet-300" /> Change folder
+                </button>
+              )}
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-white/35">
-              Nothing is written to browser storage. Media is saved as real files inside a <code className="text-violet-300">media/</code> subfolder next to <code className="text-violet-300">lumina-cards.json</code>.
+              {disk.mode === 'browser' ? (
+                <>This hosted build saves to your browser. Use <b className="text-violet-300">Import / Export</b> for portable backups; the localhost app can still save to a real folder on disk.</>
+              ) : (
+                <>Nothing is written to browser storage. Media is saved as real files inside a <code className="text-violet-300">media/</code> subfolder next to <code className="text-violet-300">lumina-cards.json</code>.</>
+              )}
             </p>
           </Panel>
 

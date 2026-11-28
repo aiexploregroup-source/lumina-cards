@@ -32,6 +32,7 @@ export default function Sidebar() {
   const [expanded, setExpanded] = useState({})
   const [mobileOpen, setMobileOpen] = useState(false)
   const [disk, setDisk] = useState(getDiskStatus)
+  const browserMode = disk.mode === 'browser'
   useEffect(() => subscribeDisk(setDisk), [])
   const location = useLocation()
   const navigate = useNavigate()
@@ -166,8 +167,8 @@ export default function Sidebar() {
       <div className={`border-t border-white/5 p-3 ${collapsed ? 'flex justify-center' : ''}`}>
         {collapsed ? (
           <button
-            onClick={() => saveNow().then(() => toast.success('Saved to disk')).catch((e) => toast.error(e.message))}
-            title={`Save now · ${disk.folderName || 'no folder'}`}
+            onClick={() => saveNow().then(() => toast.success(browserMode ? 'Saved in browser' : 'Saved to disk')).catch((e) => toast.error(e.message))}
+            title={`Save now · ${disk.folderName || 'browser'}`}
             className="mb-3 grid h-10 w-10 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300 transition hover:bg-emerald-500/20"
           >
             <HardDrive size={17} />
@@ -175,28 +176,34 @@ export default function Sidebar() {
         ) : (
           <div className="mb-3 rounded-xl border border-emerald-500/15 bg-gradient-to-br from-emerald-500/10 to-cyan-500/5 p-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-white">
-              <HardDrive size={14} className="text-emerald-300" /> Saved locally
+              <HardDrive size={14} className="text-emerald-300" /> {browserMode ? 'Saved in browser' : 'Saved locally'}
             </div>
             <p className="mt-1 truncate text-[11px] text-white/45" title={disk.folderName || ''}>
               {disk.folderName || (disk.sessionOnly ? 'Session only · not saved' : 'No folder')}
             </p>
             <div className="mt-2.5 flex gap-1.5">
               <button
-                onClick={() => saveNow().then(() => toast.success('Saved to disk')).catch((e) => toast.error(e.message))}
+                onClick={() => saveNow().then(() => toast.success(browserMode ? 'Saved in browser' : 'Saved to disk')).catch((e) => toast.error(e.message))}
                 className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[10px] font-semibold text-white/60 transition hover:bg-white/10 hover:text-white"
               >
                 <Save size={12} /> Save
               </button>
-              <button
-                onClick={() => {
-                  const p = disk.mode === 'server' ? window.prompt('Full folder path on this device:', disk.folderName || '') : undefined
-                  if (p === null) return
-                  changeFolder(p).then((h) => toast.success(`Now using ${h.name}`)).catch((e) => toast.error(e.message || 'Cancelled'))
-                }}
-                className="flex-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[10px] font-semibold text-white/60 transition hover:bg-white/10 hover:text-white"
-              >
-                Change
-              </button>
+              {browserMode ? (
+                <span className="flex-1 rounded-lg border border-white/5 bg-white/[0.02] px-2 py-1.5 text-center text-[10px] font-semibold text-white/25">
+                  Hosted
+                </span>
+              ) : (
+                <button
+                  onClick={() => {
+                    const p = disk.mode === 'server' ? window.prompt('Full folder path on this device:', disk.folderName || '') : undefined
+                    if (p === null) return
+                    changeFolder(p).then((h) => toast.success(`Now using ${h.name}`)).catch((e) => toast.error(e.message || 'Cancelled'))
+                  }}
+                  className="flex-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[10px] font-semibold text-white/60 transition hover:bg-white/10 hover:text-white"
+                >
+                  Change
+                </button>
+              )}
             </div>
           </div>
         )}

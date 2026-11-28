@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
@@ -6,6 +6,7 @@ import FolderGate from './components/FolderGate'
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
 import Logo from './components/Logo'
+import { getDiskStatus, subscribeDisk } from './lib/diskController'
 
 const Landing = lazy(() => import('./pages/Landing'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
@@ -26,6 +27,15 @@ function PageLoader() {
       </div>
     </div>
   )
+}
+
+function StorageNote() {
+  const [disk, setDisk] = useState(getDiskStatus)
+  useEffect(() => subscribeDisk(setDisk), [])
+
+  if (disk.mode === 'browser') return <>Saved in this browser</>
+  if (disk.mode === 'memory') return <>Session only — nothing is saved</>
+  return <>Saved to your chosen local folder</>
 }
 
 function NotFound() {
@@ -68,7 +78,7 @@ function AppShell() {
           </main>
           <footer className="flex flex-wrap items-center justify-center gap-2 border-t border-white/5 px-6 py-4 text-center text-[11px] text-white/25">
             <Logo className="h-5 w-5 rounded-md" glow={false} />
-            Lumina Cards · FSRS-powered spaced repetition · Saved to your chosen local folder
+            Lumina Cards · FSRS-powered spaced repetition · <StorageNote />
           </footer>
         </div>
       </div>
