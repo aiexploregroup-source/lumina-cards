@@ -38,7 +38,9 @@ public class MainActivity extends android.app.Activity {
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(false);
-        settings.setAllowContentAccess(false);
+        // Content access is required so the file picker can hand selected
+        // Markdown / JSON backups to the hosted import page.
+        settings.setAllowContentAccess(true);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setSupportZoom(false);

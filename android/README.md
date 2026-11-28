@@ -30,6 +30,7 @@ Every push to `main` also builds the APK in GitHub Actions; download it from the
 - HTTPS `aiexploregroup-source.github.io/lumina-cards/...` links open in the app when it is installed.
 - Back button navigates WebView history before exiting.
 - DOM storage is enabled, so hosted builds save cards in the app's browser storage. Use **Import / Export** in the app for portable backups.
+- The Android file picker works for Markdown bundles, CSV/ZIP imports and JSON backups, including [`amines.json`](../public/amines.json).
 
 ## Change the URL
 
