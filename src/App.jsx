@@ -12,6 +12,8 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const DeckPage = lazy(() => import('./pages/DeckPage'))
 const Study = lazy(() => import('./pages/Study'))
 const Folders = lazy(() => import('./pages/Folders'))
+const Filtered = lazy(() => import('./pages/Filtered'))
+const Stats = lazy(() => import('./pages/Stats'))
 const ImportExport = lazy(() => import('./pages/ImportExport'))
 const Settings = lazy(() => import('./pages/Settings'))
 
@@ -55,6 +57,8 @@ function AppShell() {
                 <Route path="/study" element={<Study />} />
                 <Route path="/study/:deckId" element={<Study />} />
                 <Route path="/folders" element={<Folders />} />
+                <Route path="/filtered" element={<Filtered />} />
+                <Route path="/stats" element={<Stats />} />
                 <Route path="/import-export" element={<ImportExport />} />
                 <Route path="/settings" element={<Settings />} />
                 <Route path="/404" element={<NotFound />} />

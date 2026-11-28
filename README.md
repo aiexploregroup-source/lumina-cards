@@ -123,6 +123,18 @@ $$
 
 Keyboard-first review: `Space` flips, `1`–`4` grade, `←` flips back.
 
+### Per-deck daily counts
+
+In **Settings → Study → Per-deck daily card count**, choose a deck from the dropdown and enter how many cards you want to review per day. Leave the count blank for unlimited. The study queue is ordered by SRS priority — most overdue first, then cards with more lapses and lower stability — and cards already reviewed today reduce the remaining allowance. `/study/all` adds up each deck’s allowance; “Study all anyway” is an explicit bypass.
+
+### Filtered study
+
+**Filtered study** builds one-off sessions by deck, tag, learning stage, order (SRS priority / oldest due / random), and card count. Preview the queue before starting it.
+
+### Stats & goals
+
+**Stats & goals** shows daily goal progress, streaks, average ratings, study time, a 14-day activity chart, a 12-week heatmap, a 7-day review forecast, memory stages, and limit-aware per-deck breakdowns.
+
 ---
 
 ## 🌳 Nested knowledge structure
@@ -301,7 +313,7 @@ lumina-cards/
 ├── src/
 │   ├── components/              # Logo, Sidebar, Topbar, MarkdownView, CardEditor, Mermaid
 │   ├── lib/                     # scheduler, stats, importers, exporters, media, folders, disk
-│   ├── pages/                   # Landing, Dashboard, DeckPage, Study, Folders, ImportExport, Settings
+│   ├── pages/                   # Landing, Dashboard, DeckPage, Study, Filtered, Stats, Folders, ImportExport, Settings
 │   ├── store/                   # Zustand store
 │   ├── App.jsx                  # landing + app routing
 │   └── index.css                # glass UI + 3D landing styles

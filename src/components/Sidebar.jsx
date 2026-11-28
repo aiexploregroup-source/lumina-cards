@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   LayoutDashboard, GraduationCap, FolderClosed, FolderOpen,
   ArrowLeftRight, Settings2, PanelLeftClose, PanelLeftOpen, Plus,
-  ChevronDown, ChevronRight, HardDrive, Save, X,
+  ChevronDown, ChevronRight, HardDrive, Save, X, Filter, BarChart3,
 } from 'lucide-react'
 import { useStore } from '../store/useStore'
 import Logo from './Logo'
@@ -15,6 +15,8 @@ import toast from 'react-hot-toast'
 const nav = [
   { to: '/app', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/study/all', label: 'Study', icon: GraduationCap },
+  { to: '/filtered', label: 'Filtered study', icon: Filter },
+  { to: '/stats', label: 'Stats & goals', icon: BarChart3 },
   { to: '/folders', label: 'Folders & Decks', icon: FolderClosed },
   { to: '/import-export', label: 'Import / Export', icon: ArrowLeftRight },
   { to: '/settings', label: 'Settings', icon: Settings2 },

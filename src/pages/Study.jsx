@@ -24,6 +24,7 @@ import MarkdownView from '../components/MarkdownView'
 import CardEditor from '../components/CardEditor'
 import Modal from '../components/Modal'
 import { useStore, selectDueCards, selectDeckStats, selectStudyQueue, selectRemainingToday } from '../store/useStore'
+import { getCustomQueue } from '../lib/customSession'
 
 const RATINGS = [
   {
@@ -116,30 +117,42 @@ export default function Study() {
   const updateCard = useStore((s) => s.updateCard)
   const resetCard = useStore((s) => s.resetCard)
 
-  const scopeId = !deckId || deckId === 'all' ? undefined : deckId
+  const isCustom = deckId === 'custom'
+  const scopeId = !deckId || deckId === 'all' || isCustom ? undefined : deckId
 
-  const rawDue = useMemo(() => selectDueCards({ cards }, scopeId), [cards, scopeId])
+  const rawDue = useMemo(
+    () => (isCustom ? getCustomQueue() : selectDueCards({ cards }, scopeId)),
+    [isCustom, cards, scopeId],
+  )
   const dueCards = useMemo(
-    () => selectStudyQueue({ cards, reviews, settings }, scopeId),
-    [cards, reviews, settings, scopeId],
+    () => (isCustom ? getCustomQueue() : selectStudyQueue({ cards, reviews, settings }, scopeId)),
+    [isCustom, cards, reviews, settings, scopeId],
   )
   const remainingToday = useMemo(
-    () => selectRemainingToday({ cards, decks, reviews, settings }, scopeId),
-    [cards, decks, reviews, settings, scopeId],
+    () => (isCustom ? dueCards.length : selectRemainingToday({ cards, decks, reviews, settings }, scopeId)),
+    [isCustom, dueCards.length, cards, decks, reviews, settings, scopeId],
   )
-  const limitReached = remainingToday === 0 && rawDue.length > 0
+  const limitReached = !isCustom && remainingToday === 0 && rawDue.length > 0
   const deckCards = useMemo(
-    () => cards.filter((c) => !scopeId || c.deckId === scopeId),
-    [cards, scopeId],
+    () => (isCustom ? dueCards : cards.filter((c) => !scopeId || c.deckId === scopeId)),
+    [isCustom, dueCards, cards, scopeId],
   )
   const deck = decks.find((d) => d.id === deckId)
-  const deckName = scopeId ? deck?.name || 'Deck' : 'All decks'
+  const deckName = isCustom ? 'Filtered study' : scopeId ? deck?.name || 'Deck' : 'All decks'
   const deckStats = useMemo(() => {
+    if (isCustom) {
+      return {
+        total: dueCards.length,
+        due: dueCards.length,
+        learned: dueCards.filter((c) => (c.sched?.reps || 0) >= 2).length,
+        mastered: dueCards.filter((c) => (c.sched?.interval || 0) >= 21).length,
+      }
+    }
     if (scopeId) return selectDeckStats({ cards }, scopeId)
     const learned = cards.filter((c) => (c.sched?.reps || 0) >= 2).length
     const mastered = cards.filter((c) => (c.sched?.interval || 0) >= 21).length
     return { total: cards.length, due: rawDue.length, learned, mastered }
-  }, [cards, scopeId, rawDue.length])
+  }, [isCustom, dueCards, cards, scopeId, rawDue.length])
 
   const [session, setSession] = useState(() => newSession(dueCards))
   const [now, setNow] = useState(() => Date.now())
@@ -154,13 +167,15 @@ export default function Study() {
     if (advanceRef.current) clearTimeout(advanceRef.current)
     advanceRef.current = null
     const state = useStore.getState()
-    const due = selectStudyQueue(state, !deckId || deckId === 'all' ? undefined : deckId)
+    const due = isCustom
+      ? getCustomQueue()
+      : selectStudyQueue(state, !deckId || deckId === 'all' ? undefined : deckId)
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSession(newSession(due))
     setEditing(false)
     setConfirmReset(false)
     setRatingPending(false)
-  }, [deckId, hydrated, settings])
+  }, [deckId, hydrated, settings, isCustom])
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
