@@ -34,6 +34,7 @@
 - [Quick start](#-quick-start)
 - [Production deployment](#-production-deployment)
   - [GitHub Pages](#github-pages)
+  - [Android app](#android-app)
 - [Sample bundle](#-sample-bundle)
 - [Agent skill](#-agent-skill)
 - [Keyboard shortcuts](#-keyboard-shortcuts)
@@ -246,13 +247,17 @@ Permissions-Policy: geolocation=(), microphone=(), camera=()
 
 Pages is enabled with **GitHub Actions** as its source. Every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which verifies the app, builds it with `VITE_BASE=/lumina-cards/`, and publishes `dist/` with `actions/deploy-pages`. `public/404.html` and `public/spa-restore.js` make deep links such as `/lumina-cards/study/buuqewyvzqij` work on a project site.
 
-On the hosted build, Chrome/Edge users can still choose a local folder. Browsers without the File System Access API fall back to browser storage, so studying works across reloads; use **Import / Export** for portable backups. The localhost app keeps the full local-disk experience.
+The hosted build starts in browser storage so studying works immediately across reloads. Chrome/Edge users can optionally switch to a local folder from Settings; the localhost app keeps the full local-disk experience. Use **Import / Export** for portable backups.
+
+### Android app
+
+[`android/`](android/) contains a native WebView wrapper that opens this hosted app on Android. It supports deep links, keeps external links in the browser, and enables DOM storage so cards persist inside the app. Build it in Android Studio or with `gradle -p android assembleDebug`; the **Android APK** workflow publishes a downloadable debug APK on every push.
 
 ---
 
 ## 📦 Sample bundle
 
-[`public/sample-decks.md`](public/sample-decks.md) is a ready-to-import showcase: **7 decks / 35 cards / 11 folder nodes**, including Mermaid diagrams and inline SVG. [`public/amines-decks.md`](public/amines-decks.md) is a **96-card Amines master deck** with section-based tags, KaTeX equations and Mermaid pathways. A fresh library always starts empty — import either bundle whenever you want.
+[`public/sample-decks.md`](public/sample-decks.md) is a ready-to-import showcase: **7 decks / 35 cards / 11 folder nodes**, including Mermaid diagrams and inline SVG. [`public/amines-decks.md`](public/amines-decks.md) is a **96-card Amines master deck** with section-based tags, KaTeX equations and Mermaid pathways. [`public/amines.json`](public/amines.json) is the same deck as a full Lumina backup (96 cards, folder tree and daily limit), also downloadable from https://aiexploregroup-source.github.io/lumina-cards/amines.json. A fresh library always starts empty — import either bundle or restore the JSON backup whenever you want.
 
 ````markdown
 # Deck: Linear Algebra
@@ -316,6 +321,7 @@ lumina-cards/
 │   ├── _redirects               # SPA fallback for Netlify / Cloudflare
 │   ├── logo.png                 # custom brand logo + favicon
 │   ├── amines-decks.md          # 96-card Amines master bundle
+│   ├── amines.json              # same deck as a Lumina backup
 │   └── sample-decks.md          # 7-deck / 35-card showcase bundle
 ├── deploy/nginx.conf            # production Nginx SPA + headers example
 ├── vercel.json                  # Vercel SPA rewrite + headers

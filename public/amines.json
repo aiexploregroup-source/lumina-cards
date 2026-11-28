@@ -1,0 +1,2681 @@
+{
+  "version": 1,
+  "savedAt": "2026-11-28T14:41:06.469Z",
+  "folders": [
+    {
+      "id": "939owb54zqij",
+      "name": "Chemistry",
+      "color": "#a78bfa",
+      "parentId": null,
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "obdv3ymdzqij",
+      "name": "Organic Chemistry",
+      "color": "#a78bfa",
+      "parentId": "939owb54zqij",
+      "createdAt": 1795875647995
+    }
+  ],
+  "decks": [
+    {
+      "id": "buuqewyvzqij",
+      "name": "Amines",
+      "folderId": "obdv3ymdzqij",
+      "description": "96 beautifully structured cards covering amines — from classification and Gabriel synthesis to diazonium chemistry and azo dyes",
+      "color": "#a78bfa",
+      "createdAt": 1795875647995
+    }
+  ],
+  "reviews": [
+    {
+      "id": "a13bf40b2c1f475e9c8bf87d",
+      "cardId": "bnp3o1qyzqij",
+      "rating": 4,
+      "at": 1795875752614
+    },
+    {
+      "id": "3fbc81269bbe43ebb6a13018",
+      "cardId": "cg0izri8zqij",
+      "rating": 4,
+      "at": 1795875780884
+    },
+    {
+      "id": "e41edd4ae0594d6a9ccc0ee2",
+      "cardId": "wy6pjurzzqij",
+      "rating": 3,
+      "at": 1795876067744
+    },
+    {
+      "id": "eabfe5e42a754c4e9086a384",
+      "cardId": "174mi6qzzqij",
+      "rating": 4,
+      "at": 1795876744135
+    },
+    {
+      "id": "fb4547e52d8f45fb9c7d0d41",
+      "cardId": "174mi6qzzqij",
+      "rating": 4,
+      "at": 1795876744383
+    },
+    {
+      "id": "2c5fe2a280524d6fa032797c",
+      "cardId": "mbui9ux9zqij",
+      "rating": 4,
+      "at": 1795876745212
+    },
+    {
+      "id": "43f48e62c40f4958b478b619",
+      "cardId": "mbui9ux9zqij",
+      "rating": 4,
+      "at": 1795876745421
+    },
+    {
+      "id": "7337b0c02e854f1c85391fc8",
+      "cardId": "vz8oqrbtzqij",
+      "rating": 4,
+      "at": 1795876746369
+    },
+    {
+      "id": "756deb99ff5e4b278f95dcef",
+      "cardId": "vz8oqrbtzqij",
+      "rating": 4,
+      "at": 1795876746566
+    },
+    {
+      "id": "9006d6cab0104b3f88f5f256",
+      "cardId": "pjrt7rlhzqij",
+      "rating": 4,
+      "at": 1795876747620
+    },
+    {
+      "id": "43edd6a45a56440aae2d9374",
+      "cardId": "pjrt7rlhzqij",
+      "rating": 4,
+      "at": 1795876747800
+    },
+    {
+      "id": "882404544a1e46d0b3445aea",
+      "cardId": "gyuxpm1zzqij",
+      "rating": 4,
+      "at": 1795876748880
+    },
+    {
+      "id": "5ccc8e2f024648c08817a0e0",
+      "cardId": "gyuxpm1zzqij",
+      "rating": 4,
+      "at": 1795876749176
+    },
+    {
+      "id": "11a29fa824534cf2afe4b12a",
+      "cardId": "4m00k4bxzqij",
+      "rating": 4,
+      "at": 1795876750989
+    },
+    {
+      "id": "fe5bc6122cf141bea3e80d3a",
+      "cardId": "4m00k4bxzqij",
+      "rating": 4,
+      "at": 1795876751001
+    },
+    {
+      "id": "9a6fdc87ba024337ace6e960",
+      "cardId": "ic33b4flzqij",
+      "rating": 4,
+      "at": 1795876751817
+    },
+    {
+      "id": "574f8613300c482f8d060e4e",
+      "cardId": "3dmavph8zqij",
+      "rating": 4,
+      "at": 1795876752784
+    },
+    {
+      "id": "aa6d6121f7a54e78a3b9a0a6",
+      "cardId": "3dmavph8zqij",
+      "rating": 4,
+      "at": 1795876752813
+    },
+    {
+      "id": "01ae8266661c4792998f8c07",
+      "cardId": "3dmavph8zqij",
+      "rating": 4,
+      "at": 1795876752839
+    },
+    {
+      "id": "359948736ee3476989352b36",
+      "cardId": "dp8sjfgpzqij",
+      "rating": 4,
+      "at": 1795876753482
+    }
+  ],
+  "settings": {
+    "dailyGoal": 20,
+    "deckLimits": {
+      "buuqewyvzqij": 30
+    },
+    "theme": "dark",
+    "showHints": true,
+    "autoAdvance": false,
+    "sidebarCollapsed": false,
+    "retention": 0.9
+  },
+  "cards": [
+    {
+      "id": "bnp3o1qyzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**01 · Adrenaline & ephedrine** — What biological function do they share, and what kind of amino group do they contain?",
+      "back": "Both carry a **secondary amino group** ($\\mathrm{R_2NH}$) and are biologically active compounds that **increase blood pressure**.\n\n> Think: *two carbon groups on nitrogen → secondary amine → sympathetic activity.* 🩺",
+      "tags": [
+        "amines",
+        "biological-uses",
+        "secondary-amines"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 6.67,
+        "difficulty": 2,
+        "ease": 3.08,
+        "interval": 7,
+        "reps": 1,
+        "lapses": 0,
+        "due": 1796480552614,
+        "last": 1795875752614,
+        "streak": 1,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "cg0izri8zqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**02 · Novocain** — What is its chemical classification and commercial use?",
+      "back": "**Novocain (procaine)** is a **synthetic amino compound** used as a **local anaesthetic in dentistry**.\n\n> It is an ester-type local anaesthetic derived from *p*-aminobenzoic acid. 🦷",
+      "tags": [
+        "amines",
+        "biological-uses",
+        "pharmaceuticals"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 6.67,
+        "difficulty": 2,
+        "ease": 3.08,
+        "interval": 7,
+        "reps": 1,
+        "lapses": 0,
+        "due": 1796480580884,
+        "last": 1795875780884,
+        "streak": 1,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "wy6pjurzzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**03 · Benadryl** — What amino group does it contain, and what is its pharmaceutical use?",
+      "back": "**Benadryl (diphenhydramine)** contains a **tertiary amino group** ($\\mathrm{R_3N}$) and is used as an **antihistaminic drug**.\n\n> Tertiary amines cross membranes readily — useful for H₁ antihistamine action. 🤧",
+      "tags": [
+        "amines",
+        "biological-uses",
+        "tertiary-amines"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 2.4,
+        "difficulty": 4,
+        "ease": 2.68,
+        "interval": 2,
+        "reps": 1,
+        "lapses": 0,
+        "due": 1796048867744,
+        "last": 1795876067744,
+        "streak": 1,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "174mi6qzzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**04 · Quaternary ammonium salts** — What is their primary commercial application?",
+      "back": "They are commercially important **surfactants** — surface-active agents used in detergents, softeners and antiseptics.\n\n> Permanent positive charge $\\mathrm{R_4N^+}$ → excellent water solubility and surface activity. 🧼",
+      "tags": [
+        "amines",
+        "biological-uses",
+        "quaternary-salts"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 7.6705,
+        "difficulty": 1.5556,
+        "ease": 3.169,
+        "interval": 8,
+        "reps": 2,
+        "lapses": 0,
+        "due": 1796567944383,
+        "last": 1795876744383,
+        "streak": 2,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "u65ope3fzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**05 · Trimethylamine** — What is its application in pest control?",
+      "back": "**Trimethylamine** is used as an **insect attractant**, exploiting its strong, fishy odour to lure insects into traps. 🐟🪤",
+      "tags": [
+        "amines",
+        "biological-uses",
+        "pest-control"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "mbui9ux9zqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**06 · Hybridisation of nitrogen** — What is the hybridisation of the N atom in amines?",
+      "back": "The nitrogen orbitals in amines are $\\mathbf{sp^3}$ **hybridised** — one lone pair plus three sigma-bonding orbitals.\n\n$$\\mathrm{N}: \\; sp^3 \\quad \\text{(4 electron domains)}$$",
+      "tags": [
+        "amines",
+        "structure",
+        "hybridisation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 7.6705,
+        "difficulty": 1.5556,
+        "ease": 3.169,
+        "interval": 8,
+        "reps": 2,
+        "lapses": 0,
+        "due": 1796567945421,
+        "last": 1795876745421,
+        "streak": 2,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "ue123ravzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**07 · Molecular shape** — What is the molecular geometry of amines, and why?",
+      "back": "Amines are **pyramidal**: three bonding pairs and one lone pair on nitrogen push the substituents into a trigonal-pyramidal shape (VSEPR $AX_3E$).\n\n```\n     R\n      \\\n       N:\n      / \\\n     R   R\n```",
+      "tags": [
+        "amines",
+        "structure",
+        "geometry"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "vz8oqrbtzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**08 · C–N–C bond angle** — What is the bond angle in trimethylamine and why is it below tetrahedral?",
+      "back": "The $\\mathrm{C–N–C}$ angle in trimethylamine is about $\\mathbf{108^\\circ}$ — slightly below $109.5^\\circ$ because the **lone pair repels bonding pairs more strongly**.\n\n$$\\angle \\mathrm{CNC} \\approx 108^\\circ < 109.5^\\circ$$",
+      "tags": [
+        "amines",
+        "structure",
+        "bond-angle"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 7.6705,
+        "difficulty": 1.5556,
+        "ease": 3.169,
+        "interval": 8,
+        "reps": 2,
+        "lapses": 0,
+        "due": 1796567946566,
+        "last": 1795876746566,
+        "streak": 2,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "fgk22trozqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**09 · Primary, secondary, tertiary** — How are amines classified?",
+      "back": "Classification counts how many of ammonia's hydrogens are replaced by alkyl or aryl groups:\n\n| Class | Groups on N | General formula | Example |\n| --- | --- | --- | --- |\n| Primary ($1^\\circ$) | 1 | $\\mathrm{RNH_2}$ | $\\mathrm{CH_3NH_2}$ |\n| Secondary ($2^\\circ$) | 2 | $\\mathrm{R_2NH}$ | $\\mathrm{(CH_3)_2NH}$ |\n| Tertiary ($3^\\circ$) | 3 | $\\mathrm{R_3N}$ | $\\mathrm{(CH_3)_3N}$ |",
+      "tags": [
+        "amines",
+        "structure",
+        "classification"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "pjrt7rlhzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**10 · Simple vs mixed amines** — What is the distinction?",
+      "back": "In **secondary and tertiary** amines:\n\n- **Simple** amines — all alkyl/aryl groups attached to N are **identical**.\n- **Mixed** amines — the attached groups are **different**.\n\n> $\\mathrm{(CH_3)_2NH}$ is simple; $\\mathrm{CH_3NHCH_2CH_3}$ is mixed.",
+      "tags": [
+        "amines",
+        "structure",
+        "classification"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 7.6705,
+        "difficulty": 1.5556,
+        "ease": 3.169,
+        "interval": 8,
+        "reps": 2,
+        "lapses": 0,
+        "due": 1796567947800,
+        "last": 1795876747800,
+        "streak": 2,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "zkfu894kzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**11 · Naming a primary aliphatic amine** — How is the IUPAC name derived from the parent alkane?",
+      "back": "Replace the terminal **e** of the alkane name with **amine** → an **alkanamine**.\n\n$$\\mathrm{CH_3CH_2NH_2} = \\textbf{ethanamine}$$",
+      "tags": [
+        "amines",
+        "nomenclature",
+        "iupac"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "gyuxpm1zzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**12 · Multiple amino groups** — What changes when the parent chain contains more than one $-\\mathrm{NH_2}$?",
+      "back": "The terminal **e is retained**, and prefixes such as **diamine** or **triamine** are added together with numerical locants.\n\n$$\\mathrm{H_2NCH_2CH_2NH_2} = \\textbf{ethane-1,2-diamine}$$",
+      "tags": [
+        "amines",
+        "nomenclature",
+        "iupac"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 7.6705,
+        "difficulty": 1.5556,
+        "ease": 3.169,
+        "interval": 8,
+        "reps": 2,
+        "lapses": 0,
+        "due": 1796567949176,
+        "last": 1795876749176,
+        "streak": 2,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "low5sojbzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**13 · N-locant** — How are substituents attached directly to nitrogen designated?",
+      "back": "Use the locant letter $\\boldsymbol{N}$ (italic capital N) before the substituent name.\n\n$$\\mathrm{CH_3NHCH_2CH_3} = \\textbf{\\textit{N}-methylethanamine}$$",
+      "tags": [
+        "amines",
+        "nomenclature",
+        "iupac"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "4m00k4bxzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**14 · Aniline** — What are the accepted common and IUPAC names of $\\mathrm{C_6H_5NH_2}$?",
+      "back": "**Aniline** is both the accepted common and accepted IUPAC name; the fully systematic name is **benzenamine**. 🧪",
+      "tags": [
+        "amines",
+        "nomenclature",
+        "aromatic-amines"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 7.6705,
+        "difficulty": 1.5556,
+        "ease": 3.169,
+        "interval": 8,
+        "reps": 2,
+        "lapses": 0,
+        "due": 1796567951001,
+        "last": 1795876751001,
+        "streak": 2,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "25bjotyhzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**15 · Allylamine** — What is the IUPAC name of $\\mathrm{NH_2–CH_2–CH{=}CH_2}$?",
+      "back": "**Prop-2-en-1-amine** — a three-carbon chain with the double bond at C-2 and the amino group at C-1.",
+      "tags": [
+        "amines",
+        "nomenclature",
+        "iupac"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "ic33b4flzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**16 · Hexamethylenediamine** — What is the IUPAC name of $\\mathrm{H_2N–(CH_2)_6–NH_2}$?",
+      "back": "**Hexane-1,6-diamine** — a key industrial monomer for nylon-6,6. 🧵",
+      "tags": [
+        "amines",
+        "nomenclature",
+        "industrial"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 6.67,
+        "difficulty": 2,
+        "ease": 3.08,
+        "interval": 7,
+        "reps": 1,
+        "lapses": 0,
+        "due": 1796481551817,
+        "last": 1795876751817,
+        "streak": 1,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "3dmavph8zqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**17 · Nitro hydrogenation** — Which catalysts convert nitro compounds into amines?",
+      "back": "Pass $\\mathrm{H_2}$ over finely divided **nickel (Ni)**, **platinum (Pt)** or **palladium (Pd)**.\n\n$$\\mathrm{ArNO_2} \\xrightarrow[\\text{catalyst}]{\\mathrm{H_2}} \\mathrm{ArNH_2}$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "reduction"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 8.8211,
+        "difficulty": 1.1139,
+        "ease": 3.2,
+        "interval": 9,
+        "reps": 3,
+        "lapses": 0,
+        "due": 1796654352839,
+        "last": 1795876752839,
+        "streak": 3,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "b41rhipmzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**18 · Acidic metal reduction of nitro compounds** — Which metals and medium are used?",
+      "back": "Reduce with active metals in acidic medium: **Sn/HCl** or **Fe/HCl**.\n\n$$\\mathrm{ArNO_2} \\xrightarrow{\\mathrm{Sn/HCl \\;or\\; Fe/HCl}} \\mathrm{ArNH_2}$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "reduction"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "t50zqbxazqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**19 · Why prefer Fe/HCl?** — What makes iron scrap economically attractive?",
+      "back": "The $\\mathrm{FeCl_2}$ formed **hydrolyses and regenerates HCl** during the reaction, so only a small catalytic amount of acid is needed.\n\n> Tin gives $\\mathrm{SnCl_4}$, which does not regenerate acid — more waste, higher cost.",
+      "tags": [
+        "amines",
+        "preparation",
+        "green-chemistry"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "dp8sjfgpzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**20 · Ammonolysis of alkyl halides** — What happens and under what conditions?",
+      "back": "$\\mathrm{NH_3}$ cleaves the $\\mathrm{C–X}$ bond by **nucleophilic substitution**. Use **ethanolic ammonia** in a **sealed tube at 373 K**.\n\n$$\\mathrm{R–X} + \\mathrm{NH_3} \\xrightarrow[\\text{373 K}]{\\text{ethanol, sealed}} \\mathrm{RNH_2} + \\mathrm{HX}$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "ammonolysis"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 6.67,
+        "difficulty": 2,
+        "ease": 3.08,
+        "interval": 7,
+        "reps": 1,
+        "lapses": 0,
+        "due": 1796481553482,
+        "last": 1795876753482,
+        "streak": 1,
+        "state": 2,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "dqdbyagdzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**21 · Alkyl halide reactivity** — What is the order of reactivity toward ammonolysis?",
+      "back": "Leaving-group ability controls the rate:\n\n$$\\mathrm{RI} > \\mathrm{RBr} > \\mathrm{RCl}$$\n\n> Iodide is the best leaving group; chloride the poorest among the three.",
+      "tags": [
+        "amines",
+        "preparation",
+        "reactivity"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "qx7sil5tzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**22 · Synthetic disadvantage of ammonolysis** — Why is it rarely clean?",
+      "back": "Alkylation continues after the first substitution, giving a **mixture of $1^\\circ$, $2^\\circ$ and $3^\\circ$ amines plus quaternary ammonium salts**.\n\n> Multiple substitution is hard to stop — separation is tedious. ⚠️",
+      "tags": [
+        "amines",
+        "preparation",
+        "limitations"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "rzi4uzv0zqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**23 · Favouring the primary amine** — How do you make $\\mathrm{RNH_2}$ the major product?",
+      "back": "Use a **large excess of ammonia**, so alkyl halide molecules are unlikely to meet an already-substituted amine.",
+      "tags": [
+        "amines",
+        "preparation",
+        "strategy"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "gysqo5iizqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**24 · Regenerating a free amine** — How is an ammonium salt converted back to the amine?",
+      "back": "Treat with a **strong base such as NaOH**:\n\n$$\\mathrm{RNH_3^+Cl^-} + \\mathrm{NaOH} \\rightarrow \\mathrm{RNH_2} + \\mathrm{NaCl} + \\mathrm{H_2O}$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "acid-base"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "sngjzce7zqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**25 · Nitrile reduction** — Which reagents convert $\\mathrm{R–C{\\equiv}N}$ into primary amines?",
+      "back": "Use **$\\mathrm{LiAlH_4}$**, or catalytic hydrogenation **$\\mathrm{H_2/Ni}$**, or **$\\mathrm{Na(Hg)/C_2H_5OH}$**.\n\n$$\\mathrm{R–C{\\equiv}N} \\xrightarrow[\\text{or } \\mathrm{H_2/Ni}]{\\mathrm{LiAlH_4}} \\mathrm{RCH_2NH_2}$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "nitriles"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "kr53depzzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**26 · Ascent of the amine series** — Why is nitrile reduction called an \"ascent\"?",
+      "back": "The product amine has **one more carbon atom** than the alkyl halide used to make the nitrile (the nitrile carbon becomes $\\mathrm{CH_2}$).\n\n$$\\mathrm{R–X} \\rightarrow \\mathrm{R–CN} \\rightarrow \\mathrm{RCH_2NH_2} \\quad (+1\\ \\mathrm{C})$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "chain-length"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "kl0uctxkzqij",
+      "deckId": "buuqewyvzqij",
+      "front": "**27 · Amide reduction** — Which reagent gives a primary amine with the same carbon count?",
+      "back": "**$\\mathrm{LiAlH_4}$**, followed by water workup, reduces amides without changing the number of carbons.\n\n$$\\mathrm{RCONH_2} \\xrightarrow[\\mathrm{H_2O}]{\\mathrm{LiAlH_4}} \\mathrm{RCH_2NH_2}$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "amides"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647995,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647995
+    },
+    {
+      "id": "pdp6g8rbzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**28 · Gabriel phthalimide synthesis** — What are the three successive steps?",
+      "back": "```mermaid\nflowchart LR\n  A[Phthalimide] -->|ethanolic KOH| B[Potassium phthalimide]\n  B -->|R–X : SN2| C[N-alkylphthalimide]\n  C -->|alkaline hydrolysis| D[Primary amine RNH2]\n```\n1. Ethanolic $\\mathrm{KOH}$ deprotonates phthalimide.\n2. Alkyl halide $\\mathrm{R–X}$ performs $\\mathrm{S_N2}$ alkylation.\n3. Alkaline hydrolysis releases the **primary amine**.",
+      "tags": [
+        "amines",
+        "preparation",
+        "gabriel",
+        "diagrams"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "a8zpumi5zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**29 · Gabriel limitation** — Which amines cannot be prepared this way?",
+      "back": "**Aromatic primary amines** (e.g. aniline) cannot be made by Gabriel phthalimide synthesis.",
+      "tags": [
+        "amines",
+        "preparation",
+        "gabriel",
+        "limitations"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "vi2hbvyezqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**30 · Why Gabriel fails for aryl amines** — What is the mechanistic reason?",
+      "back": "**Aryl halides do not undergo nucleophilic substitution** with the phthalimide anion under normal conditions — the $\\mathrm{C(sp^2)–X}$ bond resists $\\mathrm{S_N2}$, and $\\mathrm{S_NAr}$ needs strong activation.",
+      "tags": [
+        "amines",
+        "preparation",
+        "gabriel",
+        "mechanism"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "x2ftoyaqzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**31 · Hoffmann bromamide degradation** — What reagents are required?",
+      "back": "**Bromine** ($\\mathrm{Br_2}$) in **aqueous or ethanolic NaOH**.\n\n$$\\mathrm{RCONH_2} \\xrightarrow{\\mathrm{Br_2/NaOH}} \\mathrm{RNH_2}$$",
+      "tags": [
+        "amines",
+        "preparation",
+        "hoffmann"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "6y4z9h29zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**32 · Hoffmann chain change** — How does the carbon count change?",
+      "back": "The amine has **one carbon fewer** than the starting amide — the carbonyl carbon is lost as carbonate/$\\mathrm{CO_3^{2-}}$.\n\n$$\\mathrm{RCONH_2} \\rightarrow \\mathrm{RNH_2} \\quad (-1\\ \\mathrm{C})$$\n\n> This is the complementary \"descent\" to nitrile reduction's \"ascent\".",
+      "tags": [
+        "amines",
+        "preparation",
+        "hoffmann",
+        "chain-length"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "oij3sgu1zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**33 · Hoffmann rearrangement** — What key migration occurs?",
+      "back": "The **alkyl or aryl group migrates from the carbonyl carbon to the adjacent nitrogen atom** as the amide converts to an isocyanate intermediate, which hydrolyses to the amine.\n\n```\nR–C(=O)–NH–Br  →  R–N=C=O  →  R–NH2\n```",
+      "tags": [
+        "amines",
+        "preparation",
+        "hoffmann",
+        "mechanism"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "lx5wx1pfzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**34 · Lower aliphatic amines** — What are their physical state and odour?",
+      "back": "Lower aliphatic amines are **gases** with a characteristic **fishy odour** ($NH_3$-like, amine-like). 🐟",
+      "tags": [
+        "amines",
+        "physical-properties",
+        "odour"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "ctgkbci5zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**35 · Colour in arylamines** — Why do pure, colourless arylamines darken on storage?",
+      "back": "They undergo **slow atmospheric oxidation**, forming coloured quinone-imine-type products over time. 🟤",
+      "tags": [
+        "amines",
+        "physical-properties",
+        "oxidation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "m9sgiobxzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**36 · Water solubility of lower amines** — Why do they dissolve well?",
+      "back": "They form **intermolecular hydrogen bonds with water** through the polar $\\mathrm{N–H}$ bonds and the nitrogen lone pair.",
+      "tags": [
+        "amines",
+        "physical-properties",
+        "solubility"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "6wlkvn4kzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**37 · Solubility vs molar mass** — Why does solubility fall as amines get bigger?",
+      "back": "The **non-polar hydrophobic alkyl part grows**, resisting hydrogen bonding with water; the polar $-\\mathrm{NH_2}$ becomes a smaller fraction of the molecule.",
+      "tags": [
+        "amines",
+        "physical-properties",
+        "solubility"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "h8d35uuczqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**38 · Alcohols vs amines** — Why are alcohols more soluble and higher-boiling?",
+      "back": "Oxygen is more electronegative ($\\chi_O \\approx 3.5$) than nitrogen ($\\chi_N \\approx 3.0$), so alcohols form **stronger intermolecular hydrogen bonds**.\n\n$$\\text{H-bond strength: } \\mathrm{O–H{\\cdots}O} > \\mathrm{N–H{\\cdots}N}$$",
+      "tags": [
+        "amines",
+        "physical-properties",
+        "hydrogen-bonding"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "tj3pyvzrzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**39 · Boiling-point order of isomers** — Rank $1^\\circ$, $2^\\circ$ and $3^\\circ$ amines.",
+      "back": "$$\\mathbf{Primary > Secondary > Tertiary}$$\n\n| Class | N–H bonds | Intermolecular H-bonding | Relative b.p. |\n| --- | --- | --- | --- |\n| $1^\\circ$ | 2 | Strongest | Highest |\n| $2^\\circ$ | 1 | Moderate | Middle |\n| $3^\\circ$ | 0 | None | Lowest |",
+      "tags": [
+        "amines",
+        "physical-properties",
+        "boiling-point"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "vxmivoihzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**40 · Tertiary amines and boiling point** — Why are they lowest-boiling among isomers?",
+      "back": "They have **no hydrogen attached to nitrogen**, so they cannot form intermolecular $\\mathrm{N–H{\\cdots}N}$ hydrogen bonds — only weaker dipole–dipole and dispersion forces remain.",
+      "tags": [
+        "amines",
+        "physical-properties",
+        "boiling-point"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "2iji4v0tzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**41 · Lewis basicity** — Why do amines act as Lewis bases?",
+      "back": "The **trivalent nitrogen carries an unshared lone pair** that can be donated to an electron-pair acceptor (a proton or Lewis acid).\n\n$$\\mathrm{R_3N:} + \\mathrm{H^+} \\rightarrow \\mathrm{R_3NH^+}$$",
+      "tags": [
+        "amines",
+        "basicity",
+        "lewis-base"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "e2xzdqstzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**42 · $K_b$ and $pK_b$** — How do these values relate to base strength?",
+      "back": "**Larger $K_b$** or **smaller $pK_b$** means a stronger base.\n\n$$pK_b = -\\log_{10} K_b$$",
+      "tags": [
+        "amines",
+        "basicity",
+        "equilibrium"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "4sm8xm14zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**43 · Ammonia reference** — What is the $pK_b$ of ammonia?",
+      "back": "$\\mathbf{pK_b(NH_3) = 4.75}$ — the benchmark against which amine basicity is compared.",
+      "tags": [
+        "amines",
+        "basicity",
+        "reference"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "n2s0rw7yzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**44 · Gas-phase basicity** — Why are aliphatic amines stronger bases than ammonia?",
+      "back": "Alkyl groups exert a **$+I$ inductive effect**, pushing electron density onto nitrogen and dispersing the positive charge in the alkylammonium cation.\n\n> In the gas phase there is no solvation to complicate the trend.",
+      "tags": [
+        "amines",
+        "basicity",
+        "inductive-effect"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "npaox0v4zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**45 · Gas-phase order** — What is the basicity order of aliphatic amines in the gas phase?",
+      "back": "$$\\mathbf{3^\\circ > 2^\\circ > 1^\\circ > NH_3}$$\n\nMore alkyl groups → more $+I$ donation → more stable cation → stronger base.",
+      "tags": [
+        "amines",
+        "basicity",
+        "gas-phase"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "xu1p03m2zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**46 · Aqueous basicity** — Which three factors compete in water?",
+      "back": "1. **Inductive effect ($+I$)** — favours more alkyl groups.\n2. **Solvation/hydration** — more N–H groups = stronger H-bonding with water.\n3. **Steric hindrance** — bulky groups impede protonation and solvation.\n\n> The observed order is a balance, not a single effect. ⚖️",
+      "tags": [
+        "amines",
+        "basicity",
+        "aqueous"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "9oo5zsgbzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**47 · Cation stability in water** — What is the hydration order of substituted ammonium ions?",
+      "back": "$$\\mathbf{RNH_3^+ > R_2NH_2^+ > R_3NH^+}$$\n\nFewer alkyl groups leave more N–H hydrogens available for hydrogen bonding with water.",
+      "tags": [
+        "amines",
+        "basicity",
+        "solvation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "315u5mj4zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**48 · Methylamines in water** — What is their basic-strength order?",
+      "back": "$$\\mathbf{(CH_3)_2NH > CH_3NH_2 > (CH_3)_3N > NH_3}$$\n\nSecondary wins: enough $+I$ donation, good solvation, manageable steric hindrance.",
+      "tags": [
+        "amines",
+        "basicity",
+        "aqueous"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "5r883422zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**49 · Ethylamines in water** — What is their basic-strength order?",
+      "back": "$$\\mathbf{(C_2H_5)_2NH > (C_2H_5)_3N > C_2H_5NH_2 > NH_3}$$\n\nHere the tertiary amine beats the primary because stronger $+I$ donation offsets reduced solvation.",
+      "tags": [
+        "amines",
+        "basicity",
+        "aqueous"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "23t9qihhzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**50 · Aniline's weak basicity** — Why is aniline much weaker than ammonia and aliphatic amines?",
+      "back": "The nitrogen lone pair is **delocalised into the benzene ring by resonance**, making it far less available for protonation.\n\n$$\\mathrm{Ph{-}NH_2} \\leftrightarrow \\text{resonance forms with } N^+$$",
+      "tags": [
+        "amines",
+        "basicity",
+        "aniline",
+        "resonance"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "0vc3xzjkzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**51 · Resonance count argument** — How does resonance explain aniline vs anilinium?",
+      "back": "**Aniline is stabilised by five resonating structures**, while the **anilinium ion has only two**. Protonation therefore destroys substantial resonance stabilisation, so aniline is a weak base.",
+      "tags": [
+        "amines",
+        "basicity",
+        "aniline",
+        "resonance"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "b4baqtdzzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**52 · Electron-releasing substituents** — How do groups like $-\\mathrm{OCH_3}$ and $-\\mathrm{CH_3}$ affect aniline basicity?",
+      "back": "They **increase basicity** by pushing electron density toward nitrogen ($+M$ / $+I$ effects), making the lone pair more available.\n\n> $p$-anisidine is more basic than aniline. ⬆️",
+      "tags": [
+        "amines",
+        "basicity",
+        "substituent-effects"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "2oknsu85zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**53 · Electron-withdrawing substituents** — How do $-\\mathrm{NO_2}$, $-\\mathrm{SO_3H}$, $-\\mathrm{COOH}$ and halogens affect aniline basicity?",
+      "back": "They **decrease basicity** by withdrawing electron density from nitrogen through $-M$ and/or $-I$ effects.\n\n> $p$-Nitroaniline is dramatically less basic than aniline. ⬇️",
+      "tags": [
+        "amines",
+        "basicity",
+        "substituent-effects"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "qtyzwwc5zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**54 · Separation of amines** — How do you separate amines from water-insoluble non-basic compounds?",
+      "back": "Shake with **mineral acid**: amines form **water-soluble ammonium salts** that move into the aqueous layer, leaving non-basic compounds in the organic layer. Then basify to recover the amine.\n\n$$\\mathrm{RNH_2 + HCl \\rightarrow RNH_3^+Cl^- \\;(aq)}$$",
+      "tags": [
+        "amines",
+        "reactions",
+        "separation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "zgs35dtczqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**55 · Acylation** — What is it and what product forms?",
+      "back": "Nucleophilic substitution of **primary or secondary amines** with **acid chlorides, anhydrides or esters** gives **amides**.\n\n$$\\mathrm{RNH_2 + R'COCl \\rightarrow R'CONHR + HCl}$$",
+      "tags": [
+        "amines",
+        "reactions",
+        "acylation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "m5jcpjugzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**56 · Role of pyridine** — Why is acylation done in pyridine?",
+      "back": "Pyridine **scavenges the HCl formed**, shifting the equilibrium toward amide product and preventing protonation of the amine.",
+      "tags": [
+        "amines",
+        "reactions",
+        "acylation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "ettgpuqmzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**57 · Benzoylation** — What is the reaction of an amine with benzoyl chloride called?",
+      "back": "**Benzoylation** — the amine is converted into an $N$-benzoyl amide (Schotten–Baumann conditions).\n\n$$\\mathrm{C_6H_5COCl + RNH_2 \\rightarrow C_6H_5CONHR}$$",
+      "tags": [
+        "amines",
+        "reactions",
+        "benzoylation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "ffhk0szvzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**58 · Amines + carboxylic acids** — What forms at room temperature?",
+      "back": "**Substituted ammonium carboxylate salts** — a simple acid–base neutralisation.\n\n$$\\mathrm{RNH_2 + R'COOH \\rightarrow RNH_3^+ \\;R'COO^-}$$",
+      "tags": [
+        "amines",
+        "reactions",
+        "acid-base"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "47y821zgzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**59 · Carbylamine reaction** — What are the reagents and conditions?",
+      "back": "Heat a **primary amine** (aliphatic or aromatic) with **chloroform ($\\mathrm{CHCl_3}$)** and **ethanolic KOH**.\n\n$$\\mathrm{RNH_2 + CHCl_3 + 3KOH \\xrightarrow{\\Delta} RNC + 3KCl + 3H_2O}$$",
+      "tags": [
+        "amines",
+        "reactions",
+        "carbylamine",
+        "tests"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "fqpi204szqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**60 · Positive carbylamine observation** — What confirms the test?",
+      "back": "Formation of an **extremely foul-smelling isocyanide (carbylamine)** — a sharp, unpleasant odour that is unmistakable. ⚠️👃",
+      "tags": [
+        "amines",
+        "reactions",
+        "carbylamine",
+        "tests"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "lanam3j3zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**61 · Carbylamine selectivity** — Which amines do NOT give this reaction?",
+      "back": "**Secondary and tertiary amines** — only primary amines have the two N–H hydrogens required to form the isocyanide.",
+      "tags": [
+        "amines",
+        "reactions",
+        "carbylamine",
+        "tests"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "k5t3cm7azqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**62 · Primary aliphatic amines + nitrous acid** — What products form?",
+      "back": "An unstable **aliphatic diazonium salt** forms and immediately decomposes, liberating $\\mathrm{N_2}$ gas and giving **alcohols** (plus minor alkenes/ethers).\n\n$$\\mathrm{RNH_2 + HNO_2 \\rightarrow [RN_2^+] \\rightarrow ROH + N_2\\uparrow}$$",
+      "tags": [
+        "amines",
+        "reactions",
+        "nitrous-acid"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "wzq1n942zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**63 · Analytical use of nitrous acid** — How is this reaction used in biochemistry?",
+      "back": "The **quantitative liberation and measurement of nitrogen gas** is used to estimate **amino acids and proteins** (Van Slyke method). 📊",
+      "tags": [
+        "amines",
+        "reactions",
+        "analytical"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "6qaww4s1zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**64 · Hinsberg's reagent** — What is it?",
+      "back": "**Benzenesulphonyl chloride**, $\\mathrm{C_6H_5SO_2Cl}$ — used to distinguish $1^\\circ$, $2^\\circ$ and $3^\\circ$ amines.",
+      "tags": [
+        "amines",
+        "reactions",
+        "hinsberg",
+        "tests"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "kbq5uto9zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**65 · Hinsberg test: primary amine** — What happens after adding aqueous alkali?",
+      "back": "It forms an **$N$-alkylbenzenesulphonamide** that still has an **acidic H on nitrogen**; this dissolves completely in alkali as a salt.\n\n$$\\mathrm{C_6H_5SO_2NHR + NaOH \\rightarrow C_6H_5SO_2N^-R\\,Na^+ + H_2O}$$",
+      "tags": [
+        "amines",
+        "reactions",
+        "hinsberg",
+        "tests"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "y3d10ghwzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**66 · Hinsberg test: secondary amine** — What happens after adding aqueous alkali?",
+      "back": "It forms **$N,N$-dialkylbenzenesulphonamide**, which has **no N–H hydrogen**, is non-acidic and stays **insoluble in alkali**.",
+      "tags": [
+        "amines",
+        "reactions",
+        "hinsberg",
+        "tests"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "0i69g1yuzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**67 · Hinsberg test: tertiary amine** — How does it behave?",
+      "back": "It **does not react** — a tertiary amine has no hydrogen on nitrogen to be replaced by the sulphonyl group.",
+      "tags": [
+        "amines",
+        "reactions",
+        "hinsberg",
+        "tests"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "cok9j5elzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**68 · Modern Hinsberg alternative** — Which reagent is commonly used today?",
+      "back": "**$p$-Toluenesulphonyl chloride** ($\\mathrm{CH_3C_6H_4SO_2Cl}$, **tosyl chloride**) gives the same diagnostic pattern more cleanly.",
+      "tags": [
+        "amines",
+        "reactions",
+        "hinsberg",
+        "reagents"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "r7hrcasfzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**69 · Aniline's directing effect** — Why is $-\\mathrm{NH_2}$ strongly activating and ortho/para-directing?",
+      "back": "The nitrogen lone pair **delocalises into the ring**, raising electron density specifically at the **ortho and para** positions.\n\n```\n   NH2\n    |\n o–p–o  ← electron-rich sites for EAS\n```",
+      "tags": [
+        "amines",
+        "aniline",
+        "electrophilic-substitution"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "2zx2whfdzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**70 · Aniline + bromine water** — What happens at room temperature?",
+      "back": "Immediate formation of a **white precipitate of 2,4,6-tribromoaniline** — the ring is so activated that all three ortho/para positions brominate. ⚪",
+      "tags": [
+        "amines",
+        "aniline",
+        "halogenation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "emg38i90zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**71 · Monobromoaniline** — How do you tame the $-\\mathrm{NH_2}$ group?",
+      "back": "**Protect it first** by acetylation with acetic anhydride to acetanilide; brominate, then hydrolyse to release the amine. The para isomer is the main product.",
+      "tags": [
+        "amines",
+        "aniline",
+        "protecting-groups"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "44g7gdnazqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**72 · Acetanilide's reduced activation** — Why is $-\\mathrm{NHCOCH_3}$ less activating than $-\\mathrm{NH_2}$?",
+      "back": "The nitrogen lone pair is **delocalised toward the electronegative carbonyl oxygen**, so less electron density reaches the ring.",
+      "tags": [
+        "amines",
+        "aniline",
+        "protecting-groups",
+        "resonance"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "a2cqghnazqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**73 · Direct nitration of aniline** — What product mixture is obtained?",
+      "back": "A sticky mixture plus tarry oxidation products:\n\n| Isomer | Yield |\n| --- | --- |\n| **para**-nitroaniline | $51\\%$ |\n| **meta**-nitroaniline | $47\\%$ |\n| **ortho**-nitroaniline | $2\\%$ |",
+      "tags": [
+        "amines",
+        "aniline",
+        "nitration"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "z7pswr0qzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**74 · Unexpected meta product** — Why does direct nitration give ~47% meta-nitroaniline?",
+      "back": "In the strongly acidic nitrating mixture, aniline is **protonated to the anilinium ion** ($\\mathrm{-NH_3^+}$), which is a **strong meta-directing deactivator**.",
+      "tags": [
+        "amines",
+        "aniline",
+        "nitration",
+        "mechanism"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "r461wdzszqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**75 · Preparing $p$-nitroaniline** — How do you get the para isomer as the major product?",
+      "back": "Protect → nitrate → hydrolyse:\n\n```mermaid\nflowchart LR\n  A[Aniline] -->|acetic anhydride| B[Acetanilide]\n  B -->|HNO3/H2SO4| C[p-Nitroacetanilide]\n  C -->|hydrolysis| D[p-Nitroaniline]\n```",
+      "tags": [
+        "amines",
+        "aniline",
+        "nitration",
+        "diagrams"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "00m42wy3zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**76 · Aniline + concentrated $\\mathrm{H_2SO_4}$** — What forms at 453–473 K?",
+      "back": "**$p$-Aminobenzenesulphonic acid**, commonly called **sulphanilic acid** — the basis of many azo dyes and sulfa drugs. 💊",
+      "tags": [
+        "amines",
+        "aniline",
+        "sulphonation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "7obry6muzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**77 · Friedel–Crafts failure** — Why does aniline not undergo Friedel–Crafts alkylation or acylation?",
+      "back": "Aniline (a Lewis base) binds the Lewis acid catalyst $\\mathrm{AlCl_3}$ to form an **inactive salt complex** with positive charge on nitrogen, which **strongly deactivates the ring**.",
+      "tags": [
+        "amines",
+        "aniline",
+        "friedel-crafts"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "4j0bloulzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**78 · Diazonium salt formula** — What is the general formula and common counterions?",
+      "back": "$$\\mathbf{ArN_2^+\\,X^-}$$\n\n| Counterion $\\mathrm{X^-}$ | Salt type |\n| --- | --- |\n| $\\mathrm{Cl^-}$ | chloride |\n| $\\mathrm{Br^-}$ | bromide |\n| $\\mathrm{HSO_4^-}$ | hydrogen sulphate |\n| $\\mathrm{BF_4^-}$ | tetrafluoroborate |",
+      "tags": [
+        "amines",
+        "diazonium",
+        "structure"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "qoo9bh78zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**79 · Diazotisation conditions** — How is a diazonium salt prepared?",
+      "back": "Treat a **primary aromatic amine** with nitrous acid generated *in situ* from $\\mathrm{NaNO_2 + HCl}$, kept ice-cold at **273–278 K**.\n\n$$\\mathrm{ArNH_2 + NaNO_2 + 2HCl \\rightarrow ArN_2^+Cl^- + NaCl + 2H_2O}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "preparation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "iatgheqizqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**80 · Aryl vs alkyl diazonium stability** — Why are arenediazonium salts stable cold but alkyldiazonium salts are not?",
+      "back": "The **arenediazonium ion is resonance-stabilised** — the positive charge delocalises into the benzene ring — whereas alkyldiazonium ions have no such stabilisation and lose $\\mathrm{N_2}$ immediately.",
+      "tags": [
+        "amines",
+        "diazonium",
+        "stability",
+        "resonance"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "e6wkw7ujzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**81 · Benzenediazonium chloride** — What are its physical properties?",
+      "back": "A **colourless crystalline solid**, soluble in water, stable in cold solution, decomposes on warming and can **explode when dry**. Handle cold and wet. ⚠️",
+      "tags": [
+        "amines",
+        "diazonium",
+        "safety"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "93by1eoazqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**82 · Benzenediazonium fluoroborate** — How does it differ from the chloride?",
+      "back": "It is **water-insoluble** and **remarkably stable at room temperature** — the non-nucleophilic $\\mathrm{BF_4^-}$ counterion makes it much safer to isolate and store.",
+      "tags": [
+        "amines",
+        "diazonium",
+        "stability"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "emsp1q08zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**83 · Sandmeyer reaction** — What does it do and which reagents are used?",
+      "back": "It replaces the diazonium group with $\\mathrm{–Cl}$, $\\mathrm{–Br}$ or $\\mathrm{–CN}$ using cuprous salts:\n\n| Product | Reagent |\n| --- | --- |\n| $\\mathrm{ArCl}$ | $\\mathrm{Cu_2Cl_2/HCl}$ |\n| $\\mathrm{ArBr}$ | $\\mathrm{Cu_2Br_2/HBr}$ |\n| $\\mathrm{ArCN}$ | $\\mathrm{CuCN/KCN}$ |",
+      "tags": [
+        "amines",
+        "diazonium",
+        "sandmeyer"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "hxzgqbp7zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**84 · Gattermann reaction** — What is it?",
+      "back": "Introduce $\\mathrm{Cl}$ or $\\mathrm{Br}$ into the ring by treating the diazonium solution with **$\\mathrm{HCl}$ or $\\mathrm{HBr}$ in the presence of copper powder**.\n\n$$\\mathrm{ArN_2^+Cl^- \\xrightarrow{Cu/HCl} ArCl + N_2}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "gattermann"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "16mpqx4gzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**85 · Sandmeyer vs Gattermann yield** — Which gives the better yield?",
+      "back": "The **Sandmeyer reaction gives superior yields**; Gattermann is an older, generally less efficient alternative.",
+      "tags": [
+        "amines",
+        "diazonium",
+        "comparison"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "5puym2j5zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**86 · Iodobenzene from diazonium** — What reagent is used?",
+      "back": "Simply warm/treat benzenediazonium chloride with **aqueous potassium iodide (KI)** — no copper catalyst needed.\n\n$$\\mathrm{C_6H_5N_2^+Cl^- + KI \\rightarrow C_6H_5I + N_2 + KCl}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "halogenation"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "rw0ulfsxzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**87 · Fluorobenzene from diazonium** — What is the procedure?",
+      "back": "Precipitate the diazonium salt with **fluoroboric acid ($\\mathrm{HBF_4}$)** to give $\\mathrm{ArN_2^+BF_4^-}$, then **heat** it to decompose into the aryl fluoride.\n\n$$\\mathrm{ArN_2^+BF_4^- \\xrightarrow{\\Delta} ArF + BF_3 + N_2}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "fluorination"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "4g6zacq2zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**88 · Reducing diazonium to arenes** — Which mild reducing agents give benzene?",
+      "back": "**Hypophosphorous acid ($\\mathrm{H_3PO_2}$)** or **ethanol ($\\mathrm{CH_3CH_2OH}$)**.\n\n$$\\mathrm{ArN_2^+ \\xrightarrow{[H]} ArH + N_2}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "reduction"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "fcisbg0rzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**89 · Oxidation by-products** — What do the two reductants become?",
+      "back": "$\\mathrm{H_3PO_2}$ is oxidised to **phosphorous acid ($\\mathrm{H_3PO_3}$)**, while ethanol is oxidised to **ethanal ($\\mathrm{CH_3CHO}$)**.",
+      "tags": [
+        "amines",
+        "diazonium",
+        "redox"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "fqjmcothzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**90 · Diazonium to phenol** — How is phenol obtained?",
+      "back": "Let the diazonium solution warm to about **283 K**, or warm it with water — hydrolysis replaces $\\mathrm{N_2^+}$ by $\\mathrm{–OH}$.\n\n$$\\mathrm{C_6H_5N_2^+Cl^- + H_2O \\xrightarrow{\\Delta} C_6H_5OH + N_2 + HCl}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "hydrolysis"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "csoj3apnzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**91 · Introducing a nitro group** — How do you replace diazonium with $\\mathrm{–NO_2}$?",
+      "back": "Heat the **arenediazonium fluoroborate** with **aqueous $\\mathrm{NaNO_2}$ in the presence of copper powder**.\n\n$$\\mathrm{ArN_2^+BF_4^- \\xrightarrow{NaNO_2,\\; Cu} ArNO_2}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "nitration"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "mve6n3l5zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**92 · Coupling with phenol** — What dye is formed?",
+      "back": "**$p$-Hydroxyazobenzene**, a bright **orange dye**, formed by coupling at the para position of phenol in mildly alkaline medium. 🟠",
+      "tags": [
+        "amines",
+        "diazonium",
+        "azo-dyes"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "sdl67853zqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**93 · Coupling with aniline** — What dye is formed?",
+      "back": "**$p$-Aminoazobenzene**, a **yellow dye**, formed by para coupling in weakly acidic medium. 🟡",
+      "tags": [
+        "amines",
+        "diazonium",
+        "azo-dyes"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "cp3r4b6yzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**94 · Coupling mechanism** — What type of reaction forms azo dyes?",
+      "back": "**Electrophilic aromatic substitution**: the diazonium ion acts as the **electrophile**, attacking the electron-rich ring of phenol or aniline to give an $\\mathrm{–N{=}N–}$ azo bridge.\n\n$$\\mathrm{ArN_2^+ + Ar'H \\rightarrow Ar{-}N{=}N{-}Ar' + H^+}$$",
+      "tags": [
+        "amines",
+        "diazonium",
+        "mechanism",
+        "azo-dyes"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "6f26qdavzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**95 · Synthetic importance: fluorine & iodine** — Why are diazonium salts indispensable here?",
+      "back": "**Aryl fluorides and iodides cannot be made efficiently by direct halogenation of benzene**; the diazonium route installs $\\mathrm{F}$ (via $\\mathrm{BF_4^-}$/heat) and $\\mathrm{I}$ (via $\\mathrm{KI}$) reliably.",
+      "tags": [
+        "amines",
+        "diazonium",
+        "synthesis"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    },
+    {
+      "id": "42cj7tyfzqik",
+      "deckId": "buuqewyvzqij",
+      "front": "**96 · Synthetic importance: benzonitrile** — Why use diazonium chemistry?",
+      "back": "The cyano group **cannot replace chlorine in chlorobenzene by direct nucleophilic substitution**, but $\\mathrm{ArCN}$ is readily prepared from the diazonium salt via **Sandmeyer ($\\mathrm{CuCN/KCN}$)**.",
+      "tags": [
+        "amines",
+        "diazonium",
+        "synthesis"
+      ],
+      "attachments": [],
+      "sched": {
+        "stability": 0,
+        "difficulty": 0,
+        "ease": 2.5,
+        "interval": 0,
+        "reps": 0,
+        "lapses": 0,
+        "due": 1795875647996,
+        "last": null,
+        "streak": 0,
+        "state": 0,
+        "retention": 0.9
+      },
+      "createdAt": 1795875647996
+    }
+  ]
+}

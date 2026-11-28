@@ -18,6 +18,10 @@ let saveTimer = null
 let unsub = null
 const listeners = new Set()
 
+// Static hosts (e.g. GitHub Pages) have no Vite bridge. Avoid probing it and
+// use browser persistence immediately instead of blocking on a 404.
+const isHostedBuild = import.meta.env.BASE_URL !== '/'
+
 const emit = () => listeners.forEach((cb) => cb(getDiskStatus()))
 
 export const getDiskStatus = () => ({
@@ -54,6 +58,24 @@ export async function initDisk() {
     }
   }
 
+  // Static hosting (e.g. GitHub Pages) has no Node bridge. Start in browser
+  // storage so the app is immediately usable; device folders remain optional
+  // from Settings on browsers that support the File System Access API.
+  if (isHostedBuild) {
+    if (browserStorageSupported()) {
+      mode = 'browser'
+      folderName = 'This browser'
+      emit()
+      return { state: 'ready' }
+    }
+    if (hasPicker) {
+      mode = 'memory'
+      return { state: 'needs-folder' }
+    }
+    mode = 'memory'
+    return { state: 'unsupported' }
+  }
+
   // No usable folder handle — fall back to the local Node bridge.
   try {
     const status = await apiStatus()
@@ -66,18 +88,15 @@ export async function initDisk() {
     }
     return { state: 'needs-folder' }
   } catch {
-    // Static hosting (e.g. GitHub Pages) has no Node bridge. In Chrome/Edge
-    // the folder picker still works, so offer it; elsewhere use browser
-    // storage so the hosted app remains usable across reloads.
-    if (hasPicker) {
-      mode = 'memory'
-      return { state: 'needs-folder' }
-    }
     if (browserStorageSupported()) {
       mode = 'browser'
       folderName = 'This browser'
       emit()
       return { state: 'ready' }
+    }
+    if (hasPicker) {
+      mode = 'memory'
+      return { state: 'needs-folder' }
     }
     mode = 'memory'
     return { state: 'unsupported' }

@@ -4,3 +4,11 @@ dist
 *.local
 .vite
 .lumina-local-path
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/.idea/
+*.iml

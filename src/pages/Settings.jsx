@@ -33,6 +33,7 @@ import { useStore } from '../store/useStore'
 import { exportJson } from '../lib/exporters'
 import { formatBytes } from '../lib/media'
 import { subscribeDisk, saveNow, changeFolder, getDiskStatus } from '../lib/diskController'
+import { diskSupported } from '../lib/disk'
 
 const ACCENTS = [
   { name: 'Violet', color: '#8b5cf6' },
@@ -485,11 +486,12 @@ export default function Settings() {
               >
                 <Save size={15} className="text-emerald-300" /> Save now
               </button>
-              {disk.mode === 'browser' ? (
+              {disk.mode === 'browser' && (
                 <div className="btn-ghost !cursor-default justify-start opacity-70">
                   <FolderOpen size={15} className="text-violet-300" /> Hosted browser storage
                 </div>
-              ) : (
+              )}
+              {disk.mode !== 'browser' ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -501,7 +503,15 @@ export default function Settings() {
                 >
                   <FolderOpen size={15} className="text-violet-300" /> Change folder
                 </button>
-              )}
+              ) : diskSupported() ? (
+                <button
+                  type="button"
+                  onClick={() => changeFolder().then((h) => toast.success(`Now using ${h.name}`)).catch((e) => toast.error(e.message || 'Cancelled'))}
+                  className="btn-ghost justify-start"
+                >
+                  <FolderOpen size={15} className="text-violet-300" /> Use device folder
+                </button>
+              ) : null}
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-white/35">
               {disk.mode === 'browser' ? (
